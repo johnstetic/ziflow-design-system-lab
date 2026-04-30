@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Typography — Ziflow Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 20px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .head h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; letter-spacing: -1.2px; margin: 0; }
+  .head p  { font-family: var(--zf-font-display); font-size: 18px; color: var(--zf-text-muted); margin: 6px 0 0; }
+
+  section { margin-top: 56px; }
+  section > h2 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.4px; margin: 0 0 4px; }
+  section > p.k { font-family: var(--zf-font-display); color: var(--zf-text-muted); font-size: 16px; margin: 0 0 20px; }
+
+  /* Family cards */
+  .families { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fam {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 28px;
+  }
+  .fam .role { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; color: var(--zf-blue); }
+  .fam .name { margin-top: 8px; font-size: 36px; line-height: 1.05; letter-spacing: -0.6px; }
+  .fam.display .name { font-family: var(--zf-font-display); font-weight: 700; }
+  .fam.body    .name { font-family: var(--zf-font-body);    font-weight: 600; }
+  .fam .alpha {
+    margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--zf-border);
+    font-size: 28px; line-height: 1.3; color: var(--zf-text);
+  }
+  .fam.display .alpha { font-family: var(--zf-font-display); font-weight: 500; }
+  .fam.body    .alpha { font-family: var(--zf-font-body); font-weight: 400; }
+  .fam .desc { margin-top: 16px; font-size: 13px; line-height: 1.55; color: var(--zf-text-muted); }
+  .fam .weights { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .fam .weights span { font-size: 13px; color: var(--zf-text); }
+
+  /* Type scale table */
+  .scale {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    overflow: hidden;
+  }
+  .scale .row {
+    display: grid; grid-template-columns: 100px 1fr 220px;
+    align-items: baseline;
+    gap: 16px;
+    padding: 20px 28px;
+    border-top: 1px solid var(--zf-border);
+  }
+  .scale .row:first-child { border-top: 0; }
+  .scale .row .tag {
+    font-family: var(--zf-font-mono);
+    font-size: 11px; font-weight: 600;
+    color: var(--zf-text-subtle);
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .scale .row .spec {
+    font-family: var(--zf-font-mono); font-size: 12px;
+    color: var(--zf-text-muted);
+    text-align: right;
+  }
+  .scale .row .sample { color: var(--zf-text); }
+
+  .h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; line-height: 56px; letter-spacing: -1.2px; }
+  .h2 { font-family: var(--zf-font-display); font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -0.8px; }
+  .h3 { font-family: var(--zf-font-display); font-weight: 600; font-size: 28px; line-height: 36px; letter-spacing: -0.4px; }
+  .h4 { font-family: var(--zf-font-display); font-weight: 600; font-size: 22px; line-height: 30px; letter-spacing: -0.2px; }
+  .h5 { font-family: var(--zf-font-display); font-weight: 500; font-size: 18px; line-height: 26px; }
+  .sub{ font-family: var(--zf-font-display); font-weight: 400; font-size: 16px; line-height: 24px; color: var(--zf-text-muted); }
+  .blg{ font-family: var(--zf-font-body); font-weight: 400; font-size: 18px; line-height: 28px; }
+  .b  { font-family: var(--zf-font-body); font-weight: 400; font-size: 16px; line-height: 24px; }
+  .bsm{ font-family: var(--zf-font-body); font-weight: 400; font-size: 14px; line-height: 20px; }
+  .bb { font-family: var(--zf-font-body); font-weight: 600; font-size: 16px; line-height: 24px; }
+  .btn{ font-family: var(--zf-font-body); font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; }
+  .lbl{ font-family: var(--zf-font-body); font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 0.8px; text-transform: uppercase; }
+  .cap{ font-family: var(--zf-font-body); font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.2px; color: var(--zf-text-muted); }
+  .ovl{ font-family: var(--zf-font-body); font-weight: 500; font-size: 11px; line-height: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--zf-text-muted); }
+
+  /* Pairing example */
+  .pair {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 48px 56px;
+  }
+  .pair .ovl { color: var(--zf-blue); }
+  .pair h2 { margin: 8px 0 12px; }
+  .pair p { color: var(--zf-text-muted); max-width: 60ch; }
+
+  /* Rules */
+  .rules { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .rule {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 20px;
+  }
+  .rule h4 { font-family: var(--zf-font-display); font-weight: 600; font-size: 18px; margin: 0 0 6px; }
+  .rule p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--zf-text-muted); }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; Typography</div>
+  <header class="head">
+    <h1>Typography</h1>
+    <p>Two families, one rhythm. Bricolage Grotesque for character, Inter for clarity.</p>
+  </header>
+
+  <section>
+    <h2>Type families</h2>
+    <p class="k">Both available on Google Fonts. Always self-host or use the variable fonts in production.</p>
+    <div class="families">
+      <div class="fam display">
+        <div class="role">Display</div>
+        <div class="name">Bricolage Grotesque</div>
+        <div class="alpha">Aa Bb Cc Dd Ee Ff Gg Hh<br/>0 1 2 3 4 5 6 7 8 9</div>
+        <p class="desc">Used for headings, hero copy, and any display surface — never below 18px. The slight humanist warmth keeps Ziflow's tone confident, not corporate.</p>
+        <div class="weights"><span>Regular 400</span><span>Medium 500</span><span>SemiBold 600</span><span>Bold 700</span></div>
+      </div>
+      <div class="fam body">
+        <div class="role">Body &amp; UI</div>
+        <div class="name">Inter</div>
+        <div class="alpha">Aa Bb Cc Dd Ee Ff Gg Hh<br/>0 1 2 3 4 5 6 7 8 9</div>
+        <p class="desc">Used for body, controls, labels, and tabular data. Optimized for screen at all sizes; we lean on Semi&nbsp;Bold for emphasis instead of italics.</p>
+        <div class="weights"><span>Regular 400</span><span>Medium 500</span><span>SemiBold 600</span><span>Bold 700</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Heading scale</h2>
+    <p class="k">Bricolage Grotesque, tight tracking, 100% line-height in display moments.</p>
+    <div class="scale">
+      <div class="row"><div class="tag">H1</div><div class="sample h1">Approve work, ship faster</div><div class="spec">Bold · 48 / 56 · −1.2</div></div>
+      <div class="row"><div class="tag">H2</div><div class="sample h2">Round 3 · 12 comments</div><div class="spec">Bold · 36 / 44 · −0.8</div></div>
+      <div class="row"><div class="tag">H3</div><div class="sample h3">Send for review</div><div class="spec">SemiBold · 28 / 36 · −0.4</div></div>
+      <div class="row"><div class="tag">H4</div><div class="sample h4">Comment on this version</div><div class="spec">SemiBold · 22 / 30 · −0.2</div></div>
+      <div class="row"><div class="tag">H5</div><div class="sample h5">Compare versions</div><div class="spec">Medium · 18 / 26</div></div>
+      <div class="row"><div class="tag">Subtitle</div><div class="sample sub">A calm header for inline section breaks.</div><div class="spec">Regular · 16 / 24</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Body</h2>
+    <p class="k">Inter, set generously. Default reading size is 16px.</p>
+    <div class="scale">
+      <div class="row"><div class="tag">Body Large</div><div class="sample blg">Reviewers see exactly what changed and exactly what's pending — no inbox archaeology required.</div><div class="spec">Regular · 18 / 28</div></div>
+      <div class="row"><div class="tag">Body</div><div class="sample b">Standard paragraph copy — used for descriptions, modal bodies, and card content.</div><div class="spec">Regular · 16 / 24</div></div>
+      <div class="row"><div class="tag">Body Small</div><div class="sample bsm">Supporting text and captions — used inside dense panels and metadata rows.</div><div class="spec">Regular · 14 / 20</div></div>
+      <div class="row"><div class="tag">Body Bold</div><div class="sample bb">Inline emphasis inside body copy — used for names, counts, and key terms.</div><div class="spec">SemiBold · 16 / 24</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>UI elements</h2>
+    <p class="k">Inter, with letter-spacing dialed in for cap-height harmony.</p>
+    <div class="scale">
+      <div class="row"><div class="tag">Button</div><div class="sample btn">Send for review</div><div class="spec">SemiBold · 14 / 20 · +0.2</div></div>
+      <div class="row"><div class="tag">Label</div><div class="sample lbl">Form label text</div><div class="spec">SemiBold · 12 / 16 · +0.8</div></div>
+      <div class="row"><div class="tag">Caption</div><div class="sample cap">Caption and helper text</div><div class="spec">Regular · 12 / 16 · +0.2</div></div>
+      <div class="row"><div class="tag">Overline</div><div class="sample ovl">Overline text</div><div class="spec">Medium · 11 / 16 · +1.5</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>In context</h2>
+    <p class="k">A typical Ziflow article header. Overline → H2 → body. Bricolage handles the moment; Inter handles the read.</p>
+    <div class="pair">
+      <div class="ovl">Round 3 · Approval</div>
+      <h2 class="h2">Six things changed in this version.</h2>
+      <p class="b">The hero composition is tighter, the CTA moved above the fold, and three reviewers signed off this morning. Marcus left a question on the secondary headline — worth a look before you ship.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <p class="k">Three guardrails that keep type consistent across product and marketing.</p>
+    <div class="rules">
+      <div class="rule"><h4>Mix with intention</h4><p>Bricolage and Inter share x-height — they pair cleanly without size adjustment. Set Bricolage one weight heavier than Inter when stacked.</p></div>
+      <div class="rule"><h4>Never italicize</h4><p>We don't ship italics in product. Use Semi&nbsp;Bold or color shift for emphasis. Italics are reserved for editorial/citations only.</p></div>
+      <div class="rule"><h4>Numbers are tabular</h4><p>For data, use Inter with <code>font-feature-settings: "tnum"</code>. Comment counts, version numbers, and timestamps must align vertically.</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

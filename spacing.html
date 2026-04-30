@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Spacing &amp; radii — Ziflow Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 20px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .head h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; letter-spacing: -1.2px; margin: 0; }
+  .head p  { font-family: var(--zf-font-display); font-size: 18px; color: var(--zf-text-muted); margin: 6px 0 0; max-width: 60ch; }
+
+  section { margin-top: 56px; }
+  section > h2 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.4px; margin: 0 0 4px; }
+  section > p.k { font-family: var(--zf-font-display); color: var(--zf-text-muted); font-size: 16px; margin: 0 0 20px; max-width: 60ch; }
+
+  /* Spacing scale */
+  .scale { background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-lg); overflow: hidden; }
+  .scale .row {
+    display: grid; grid-template-columns: 80px 80px 1fr 220px;
+    align-items: center; padding: 16px 24px;
+    border-top: 1px solid var(--zf-border);
+  }
+  .scale .row:first-child { border-top: 0; }
+  .scale .row .tk { font-family: var(--zf-font-mono); font-size: 12px; color: var(--zf-text); font-weight: 600; }
+  .scale .row .px { font-family: var(--zf-font-mono); font-size: 12px; color: var(--zf-text-muted); }
+  .scale .row .bar { height: 12px; background: var(--zf-blue); border-radius: 4px; }
+  .scale .row .bar.s { background: linear-gradient(90deg, var(--zf-blue), var(--zf-violet)); }
+  .scale .row .role { font-size: 12px; color: var(--zf-text-muted); text-align: right; }
+
+  /* Radii */
+  .radii { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .rad { background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-lg); padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .rad .demo { width: 80px; height: 80px; background: var(--zf-bg-muted); border: 1px solid var(--zf-border-strong); }
+  .rad .lbl { font-family: var(--zf-font-mono); font-size: 11px; color: var(--zf-text-muted); }
+  .rad .name { font-family: var(--zf-font-display); font-size: 14px; font-weight: 600; }
+
+  /* Elevation */
+  .elev { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .lvl { background: var(--zf-bg-muted); border-radius: var(--zf-radius-lg); padding: 36px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .lvl .card { width: 80px; height: 80px; background: #fff; border-radius: var(--zf-radius-md); }
+  .lvl .name { font-family: var(--zf-font-display); font-size: 14px; font-weight: 600; }
+  .lvl .lbl  { font-family: var(--zf-font-mono); font-size: 11px; color: var(--zf-text-muted); }
+
+  /* Motion */
+  .motion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mo { background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-lg); padding: 24px; }
+  .mo h4 { font-family: var(--zf-font-display); font-weight: 600; font-size: 18px; margin: 0 0 6px; }
+  .mo p { margin: 0 0 16px; font-size: 13px; color: var(--zf-text-muted); line-height: 1.5; }
+  .track { height: 8px; background: var(--zf-bg-muted); border-radius: 999px; position: relative; overflow: hidden; }
+  .track .ball { position: absolute; top: -6px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--zf-blue); }
+  .mo.fast .ball { animation: slide 1.4s cubic-bezier(0.16,1,0.3,1) infinite; }
+  .mo.std  .ball { animation: slide 2.2s cubic-bezier(0.16,1,0.3,1) infinite; }
+  .mo.slow .ball { animation: slide 3.4s cubic-bezier(0.65,0,0.35,1) infinite; }
+  @keyframes slide { 0% { left: 0; } 50% { left: calc(100% - 20px); } 100% { left: 0; } }
+  .mo .meta { margin-top: 12px; font-family: var(--zf-font-mono); font-size: 11px; color: var(--zf-text-muted); }
+
+  /* Layout */
+  .layout {
+    background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-lg); overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .layout .demo {
+    background: var(--zf-bg-muted);
+    padding: 32px;
+    position: relative;
+    min-height: 240px;
+  }
+  .layout .demo .row { display: flex; gap: 16px; }
+  .layout .demo .col { background: rgba(9,111,246,0.12); border: 1px dashed rgba(9,111,246,0.5); height: 80px; flex: 1; border-radius: 6px; }
+  .layout .copy { padding: 32px; }
+  .layout .copy h3 { font-family: var(--zf-font-display); font-weight: 600; font-size: 22px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .layout .copy p { font-size: 14px; color: var(--zf-text-muted); line-height: 1.6; margin: 0 0 12px; }
+  .layout .copy code { font-family: var(--zf-font-mono); background: var(--zf-bg-muted); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; Spacing &amp; radii</div>
+  <header class="head">
+    <h1>Spacing &amp; radii</h1>
+    <p>A 4-px grid, six radii, five elevation levels, and three speeds. Everything in the product is built from these.</p>
+  </header>
+
+  <section>
+    <h2>Spacing scale</h2>
+    <p class="k">All margins, paddings, and gaps come from this ladder. 8/16/24 are the workhorses.</p>
+    <div class="scale">
+      <div class="row"><div class="tk">--zf-space-1</div><div class="px">4 px</div><div><div class="bar" style="width:4px"></div></div><div class="role">Icon nudges, hairline gaps</div></div>
+      <div class="row"><div class="tk">--zf-space-2</div><div class="px">8 px</div><div><div class="bar" style="width:8px"></div></div><div class="role">Inline gaps, badge padding</div></div>
+      <div class="row"><div class="tk">--zf-space-3</div><div class="px">12 px</div><div><div class="bar" style="width:12px"></div></div><div class="role">Tight stacks, button padding</div></div>
+      <div class="row"><div class="tk">--zf-space-4</div><div class="px">16 px</div><div><div class="bar" style="width:16px"></div></div><div class="role">Default card padding</div></div>
+      <div class="row"><div class="tk">--zf-space-5</div><div class="px">20 px</div><div><div class="bar" style="width:20px"></div></div><div class="role">Comfortable inset</div></div>
+      <div class="row"><div class="tk">--zf-space-6</div><div class="px">24 px</div><div><div class="bar" style="width:24px"></div></div><div class="role">Section gap, panel padding</div></div>
+      <div class="row"><div class="tk">--zf-space-8</div><div class="px">32 px</div><div><div class="bar" style="width:32px"></div></div><div class="role">Page section gap</div></div>
+      <div class="row"><div class="tk">--zf-space-10</div><div class="px">40 px</div><div><div class="bar" style="width:40px"></div></div><div class="role">Large module gap</div></div>
+      <div class="row"><div class="tk">--zf-space-12</div><div class="px">48 px</div><div><div class="bar" style="width:48px"></div></div><div class="role">Hero padding</div></div>
+      <div class="row"><div class="tk">--zf-space-16</div><div class="px">64 px</div><div><div class="bar" style="width:64px"></div></div><div class="role">Page top/bottom margin</div></div>
+      <div class="row"><div class="tk">--zf-space-20</div><div class="px">80 px</div><div><div class="bar s" style="width:80px"></div></div><div class="role">Marketing section gap</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Radii</h2>
+    <p class="k">Radius escalates with surface importance. 8 px is default — 12 px on cards, 16 px on hero containers.</p>
+    <div class="radii">
+      <div class="rad"><div class="demo" style="border-radius:0"></div><div class="name">None</div><div class="lbl">0</div></div>
+      <div class="rad"><div class="demo" style="border-radius:4px"></div><div class="name">XS</div><div class="lbl">4 px</div></div>
+      <div class="rad"><div class="demo" style="border-radius:6px"></div><div class="name">SM</div><div class="lbl">6 px</div></div>
+      <div class="rad"><div class="demo" style="border-radius:8px"></div><div class="name">MD</div><div class="lbl">8 px · default</div></div>
+      <div class="rad"><div class="demo" style="border-radius:12px"></div><div class="name">LG</div><div class="lbl">12 px · cards</div></div>
+      <div class="rad"><div class="demo" style="border-radius:16px"></div><div class="name">XL</div><div class="lbl">16 px · hero</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Elevation</h2>
+    <p class="k">Shadows tinted with Midnight at low alpha. Use sparingly — most surfaces sit on a border, not a shadow.</p>
+    <div class="elev">
+      <div class="lvl"><div class="card" style="box-shadow: var(--zf-shadow-xs)"></div><div class="name">XS</div><div class="lbl">Subtle lift</div></div>
+      <div class="lvl"><div class="card" style="box-shadow: var(--zf-shadow-sm)"></div><div class="name">SM</div><div class="lbl">Default card</div></div>
+      <div class="lvl"><div class="card" style="box-shadow: var(--zf-shadow-md)"></div><div class="name">MD</div><div class="lbl">Hover</div></div>
+      <div class="lvl"><div class="card" style="box-shadow: var(--zf-shadow-lg)"></div><div class="name">LG</div><div class="lbl">Popover, sheet</div></div>
+      <div class="lvl"><div class="card" style="box-shadow: var(--zf-shadow-xl)"></div><div class="name">XL</div><div class="lbl">Modal, dialog</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <p class="k">Three durations, two curves. Anything longer than 320 ms feels sluggish in product chrome.</p>
+    <div class="motion">
+      <div class="mo fast"><h4>Fast</h4><p>Hover, focus, micro-interactions. Should feel imperceptible.</p><div class="track"><div class="ball"></div></div><div class="meta">120 ms · ease-out</div></div>
+      <div class="mo std"><h4>Standard</h4><p>State changes, color shifts, the default for almost everything.</p><div class="track"><div class="ball"></div></div><div class="meta">200 ms · ease-out</div></div>
+      <div class="mo slow"><h4>Slow</h4><p>Sheets, dialogs, route transitions. The largest movements.</p><div class="track"><div class="ball"></div></div><div class="meta">320 ms · ease-in-out</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Layout grid</h2>
+    <p class="k">12-column, 24 px gutters, 1080 px max content width on marketing surfaces.</p>
+    <div class="layout">
+      <div class="demo">
+        <div class="row" style="margin-bottom:16px"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div>
+        <div class="row" style="margin-bottom:16px"><div class="col" style="flex:2"></div><div class="col"></div><div class="col"></div></div>
+        <div class="row"><div class="col" style="flex:3"></div><div class="col"></div></div>
+      </div>
+      <div class="copy">
+        <h3>12 columns, snap to 4.</h3>
+        <p>Marketing surfaces use a 12-column grid with a <code>24 px</code> gutter and a <code>1080 px</code> max-width container. Content spans 12, 8, 6, or 4 columns — anything else feels jittery.</p>
+        <p>Product surfaces use flexible flex/grid layouts, but every gap, padding, and margin still snaps to the 4-px ladder above.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Ziflow Design System</title>
+<link rel="icon" type="image/svg+xml" href="assets/ziflow-logomark.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  html, body { margin: 0; background: var(--zf-bg-muted); }
+  body { font-family: var(--zf-font-body); color: var(--zf-text); -webkit-font-smoothing: antialiased; }
+
+  .page { max-width: 1080px; margin: 0 auto; padding: 80px 32px 120px; }
+
+  .hero {
+    position: relative;
+    border-radius: var(--zf-radius-xl);
+    padding: 56px 56px 48px;
+    background: var(--zf-midnight);
+    color: #fff;
+    overflow: hidden;
+    box-shadow: var(--zf-shadow-lg);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: -20% -10% auto auto;
+    width: 520px; height: 520px;
+    background: radial-gradient(closest-side, rgba(232,60,120,0.55), rgba(232,60,120,0) 70%),
+                radial-gradient(closest-side, rgba(143,82,247,0.45), rgba(143,82,247,0) 70%);
+    background-position: 0 0, 30% 60%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 80% 80%;
+    filter: blur(8px);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: -10%; bottom: -40%;
+    width: 460px; height: 460px;
+    background: radial-gradient(closest-side, rgba(9,111,246,0.55), rgba(9,111,246,0) 70%);
+    pointer-events: none;
+    filter: blur(2px);
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .hero-mark {
+    width: 56px; height: 56px;
+    color: #fff;
+    margin-bottom: 32px;
+  }
+  .hero-mark svg { width: 100%; height: 100%; display: block; }
+
+  .hero h1 {
+    font-family: var(--zf-font-display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -2.2px;
+    margin: 0 0 16px;
+    max-width: 12ch;
+  }
+  .hero p.lede {
+    font-family: var(--zf-font-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 0;
+    max-width: 56ch;
+    color: rgba(255,255,255,0.78);
+  }
+  .hero-meta {
+    margin-top: 40px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .hero-meta b { color: #fff; font-weight: 600; }
+
+  /* Section */
+  section.s {
+    margin-top: 80px;
+  }
+  section.s > h2 {
+    font-family: var(--zf-font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+    color: var(--zf-text);
+    margin: 0 0 8px;
+  }
+  section.s > p.kicker {
+    font-family: var(--zf-font-display);
+    font-size: 18px;
+    color: var(--zf-text-muted);
+    margin: 0 0 32px;
+  }
+
+  /* Voice grid */
+  .voice {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .voice .card {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 24px;
+  }
+  .voice .card .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 22px; padding: 0 10px;
+    border-radius: var(--zf-radius-pill);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .voice .card.do .pill   { background: rgba(22,163,74,0.12); color: #166534; }
+  .voice .card.dont .pill { background: rgba(220,38,38,0.10); color: #991B1B; }
+  .voice .card h4 {
+    font-family: var(--zf-font-display);
+    font-weight: 600; font-size: 18px; margin: 0 0 6px;
+    color: var(--zf-text);
+  }
+  .voice .card p {
+    margin: 0; font-size: 14px; line-height: 1.55; color: var(--zf-text-muted);
+  }
+  .voice .card .ex {
+    margin-top: 12px; padding: 12px 14px;
+    background: var(--zf-bg-muted);
+    border-radius: var(--zf-radius-md);
+    font-family: var(--zf-font-display);
+    font-size: 15px; line-height: 1.45;
+    color: var(--zf-text);
+  }
+
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .principle {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 24px;
+  }
+  .principle .num {
+    font-family: var(--zf-font-display);
+    font-size: 13px; font-weight: 700;
+    background: var(--zf-gradient-bvp-h);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .principle h4 {
+    font-family: var(--zf-font-display);
+    font-weight: 600; font-size: 20px; margin: 0 0 6px;
+    color: var(--zf-text);
+  }
+  .principle p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--zf-text-muted); }
+
+  /* Index */
+  .index { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .index a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    color: var(--zf-text); text-decoration: none;
+    transition: border-color var(--zf-dur), box-shadow var(--zf-dur), transform var(--zf-dur);
+  }
+  .index a:hover { border-color: var(--zf-action); box-shadow: var(--zf-shadow-md); transform: translateY(-1px); }
+  .index a .lbl {
+    font-family: var(--zf-font-display);
+    font-weight: 600; font-size: 18px;
+  }
+  .index a .desc { display: block; font-family: var(--zf-font-body); font-weight: 400; font-size: 13px; color: var(--zf-text-muted); margin-top: 2px; }
+  .index a .arr { color: var(--zf-text-muted); font-size: 18px; }
+
+  /* Foundations table */
+  .found {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    overflow: hidden;
+  }
+  .found .row { display: grid; grid-template-columns: 200px 1fr; padding: 16px 24px; border-top: 1px solid var(--zf-border); align-items: center; }
+  .found .row:first-child { border-top: 0; }
+  .found .row .k { font-family: var(--zf-font-display); font-weight: 600; color: var(--zf-text); font-size: 15px; }
+  .found .row .v { color: var(--zf-text-muted); font-size: 14px; line-height: 1.55; }
+  .found .row .v code { font-family: var(--zf-font-mono); background: var(--zf-bg-muted); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: var(--zf-text); }
+
+  /* Footer */
+  footer { margin-top: 80px; color: var(--zf-text-subtle); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<main class="page zf">
+
+  <section class="hero" aria-label="Ziflow design system">
+    <div class="hero-mark" aria-hidden="true">
+      <!-- white mark for dark hero -->
+      <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+    </div>
+    <h1>Ziflow Design System</h1>
+    <p class="lede">The visual language for the world's most powerful online proofing platform — a calm, confident interface for creative teams reviewing work at speed.</p>
+    <div class="hero-meta">
+      <span><b>v1.0</b> &nbsp;·&nbsp; Source of truth</span>
+      <span><b>Inter</b> &nbsp;+&nbsp; <b>Bricolage Grotesque</b></span>
+      <span>4&nbsp;px spacing grid</span>
+    </div>
+  </section>
+
+  <!-- About Ziflow -->
+  <section class="s">
+    <h2>About Ziflow</h2>
+    <p class="kicker">Online proofing for marketing, creative, and agency teams.</p>
+    <div class="found">
+      <div class="row"><div class="k">What we make</div><div class="v">Ziflow is creative review software — collaborative proofing for any file type (video, PDF, web, image, motion). Reviewers leave precise, contextual comments; creatives reconcile feedback into a single source of truth.</div></div>
+      <div class="row"><div class="k">Who we serve</div><div class="v">Marketing &amp; creative ops at brands, agencies, and in-house studios. Power users are project managers, producers, designers, and reviewers/approvers.</div></div>
+      <div class="row"><div class="k">Personality</div><div class="v">Confident, candid, a little bit cheeky. We move fast, we cut the fluff, and we obsess over the details that make a creative review feel effortless.</div></div>
+      <div class="row"><div class="k">Promise</div><div class="v">Make every creative review faster, clearer, and more honest — so great work ships sooner.</div></div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="s">
+    <h2>Design principles</h2>
+    <p class="kicker">Five rules we test every screen against.</p>
+    <div class="principles">
+      <div class="principle"><div class="num">01</div><h4>Content first</h4><p>The creative work is the hero. Chrome retreats. Every pixel of UI must earn its place against the proof being reviewed.</p></div>
+      <div class="principle"><div class="num">02</div><h4>Decisions in one motion</h4><p>The fastest path to "approved", "request changes", or "needs another set of eyes." No detours, no buried buttons.</p></div>
+      <div class="principle"><div class="num">03</div><h4>Precision over flourish</h4><p>Tight type, calm color, exact spacing. Animation is functional — never decorative.</p></div>
+      <div class="principle"><div class="num">04</div><h4>Comments have context</h4><p>Annotations, threads, and statuses always bind to the artifact, the version, and the moment. Never lose the receipt.</p></div>
+      <div class="principle"><div class="num">05</div><h4>Confident by default</h4><p>The brand is bold; the product is calm. We use color, gradient, and weight intentionally — and let whitespace do the heavy lifting.</p></div>
+    </div>
+  </section>
+
+  <!-- Voice -->
+  <section class="s">
+    <h2>Voice &amp; tone</h2>
+    <p class="kicker">Plainspoken, never preachy. Helpful, never wordy.</p>
+    <div class="voice">
+      <div class="card do">
+        <span class="pill">Do</span>
+        <h4>Lead with the verb</h4>
+        <p>Action labels start with what happens. Tell the reviewer the outcome, not the mechanic.</p>
+        <div class="ex">"Approve this version" &nbsp;·&nbsp; "Send for review"</div>
+      </div>
+      <div class="card dont">
+        <span class="pill">Don't</span>
+        <h4>Hedge or pad</h4>
+        <p>Drop the throat-clearing. No "please", no "click here", no "kindly note that…".</p>
+        <div class="ex">"You may wish to consider clicking the submit button to proceed."</div>
+      </div>
+      <div class="card do">
+        <span class="pill">Do</span>
+        <h4>Use second person</h4>
+        <p>You, your, yours. Direct address keeps copy honest and fast to scan.</p>
+        <div class="ex">"Your team is waiting on 3 approvals."</div>
+      </div>
+      <div class="card dont">
+        <span class="pill">Don't</span>
+        <h4>Use jargon for jargon's sake</h4>
+        <p>"Stakeholders", "synergize", "leverage" — say what you actually mean.</p>
+        <div class="ex">"Leverage cross-functional stakeholder alignment."</div>
+      </div>
+      <div class="card do">
+        <span class="pill">Do</span>
+        <h4>Numbers, not adjectives</h4>
+        <p>Specifics build trust. "12 reviewers" beats "many reviewers."</p>
+        <div class="ex">"Round 3 · 12 comments · 2 unresolved"</div>
+      </div>
+      <div class="card dont">
+        <span class="pill">Don't</span>
+        <h4>Apologize reflexively</h4>
+        <p>If something failed, name what happened and what to do next. Skip the sympathy.</p>
+        <div class="ex">"We're so sorry for the inconvenience this may have caused."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual foundations -->
+  <section class="s">
+    <h2>Visual foundations</h2>
+    <p class="kicker">The atomic decisions every Ziflow surface inherits.</p>
+    <div class="found">
+      <div class="row"><div class="k">Type — display</div><div class="v"><b>Bricolage Grotesque</b> for headings, hero copy, and any moment we want a little personality. Tight tracking on H1–H3.</div></div>
+      <div class="row"><div class="k">Type — UI &amp; body</div><div class="v"><b>Inter</b> for everything else. Regular for body, Semi Bold for emphasis and labels, Bold reserved for prominent metrics.</div></div>
+      <div class="row"><div class="k">Color — anchor</div><div class="v">Midnight Blue <code>#0C294E</code> is the ink. It carries every heading, every primary text run.</div></div>
+      <div class="row"><div class="k">Color — action</div><div class="v">Ziflow Blue <code>#096FF6</code> is the only primary action color. Reserve gradient (<code>blue→violet→pink</code>) for marketing and brand moments.</div></div>
+      <div class="row"><div class="k">Color — surface</div><div class="v">Off-white canvas <code>#F4F6FA</code> sits beneath white cards. Borders are <code>#E5E7EF</code> — never pure black.</div></div>
+      <div class="row"><div class="k">Spacing</div><div class="v">4px grid. Most components live on 8/12/16/24. Generous whitespace beats density — we never crowd a proof.</div></div>
+      <div class="row"><div class="k">Radius</div><div class="v">8px is the default. 12px on cards. 16px on hero containers. 999px on pills, avatars, and toggle thumbs.</div></div>
+      <div class="row"><div class="k">Elevation</div><div class="v">Shadows are tinted with midnight blue at low alpha. Used sparingly — surface elevation, focused panels, popovers only.</div></div>
+      <div class="row"><div class="k">Iconography</div><div class="v">1.5px stroke, rounded line caps, 24px frame. Outline by default. Filled variant only for active states.</div></div>
+      <div class="row"><div class="k">Motion</div><div class="v">200ms with ease-out for state changes. 320ms for sheet/dialog enters. Reduce-motion is honored.</div></div>
+    </div>
+  </section>
+
+  <!-- Index -->
+  <section class="s">
+    <h2>Browse the system</h2>
+    <p class="kicker">Each card has a dedicated review artifact in this project.</p>
+    <div class="index">
+      <a href="brand.html"><span><span class="lbl">Brand</span><span class="desc">Logomark, wordmark, gradient, lockups</span></span><span class="arr">→</span></a>
+      <a href="colors.html"><span><span class="lbl">Color</span><span class="desc">Logo, accent, grey, gradient palettes</span></span><span class="arr">→</span></a>
+      <a href="typography.html"><span><span class="lbl">Typography</span><span class="desc">Bricolage Grotesque + Inter scale</span></span><span class="arr">→</span></a>
+      <a href="spacing.html"><span><span class="lbl">Spacing &amp; radii</span><span class="desc">4px scale, radii, elevation, motion</span></span><span class="arr">→</span></a>
+      <a href="components.html"><span><span class="lbl">Components</span><span class="desc">Buttons, inputs, cards, badges, avatars</span></span><span class="arr">→</span></a>
+      <a href="iconography.html"><span><span class="lbl">Iconography</span><span class="desc">Stroke set — sizing, weight, usage</span></span><span class="arr">→</span></a>
+      <a href="ui-kit.html"><span><span class="lbl">UI kit — Review surface</span><span class="desc">Hi-fi reference: a Ziflow proof in motion</span></span><span class="arr">→</span></a>
+      <a href="SKILL.md"><span><span class="lbl">SKILL.md</span><span class="desc">How to use this system in new artifacts</span></span><span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <footer>Ziflow Design System · v1.0 · Source of truth for product, web, and brand surfaces.</footer>
+</main>
+</body>
+</html>

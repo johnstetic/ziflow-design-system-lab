@@ -1,0 +1,292 @@
+/* =============================================================
+   Ziflow Design System — Design Tokens
+   Source of truth for color, typography, spacing, radii, shadow.
+   ============================================================= */
+
+:root {
+  /* ---------- Brand / Logo ---------- */
+  --zf-midnight: #0C294E;     /* primary ink */
+  --zf-blue:     #096FF6;     /* primary action */
+  --zf-violet:   #8F52F7;
+  --zf-pink:     #E83C78;
+  --zf-white:    #F4F6FA;     /* "Ziflow White" — off-white surface */
+  --zf-black:    #000000;
+
+  /* ---------- Accents ---------- */
+  --zf-royal-plum:    #323073;
+  --zf-lolipop-plum:  #625CF7;
+  --zf-lolipop-violet:#AC4BCD;
+  --zf-light-blue:    #AAE1FF;
+
+  /* ---------- Greys ---------- */
+  --zf-grey-04: #69748A;      /* body / secondary text */
+  --zf-grey-03: #949DB0;      /* muted icon, placeholder */
+  --zf-grey-02: #D3D5DD;      /* hairline border */
+  --zf-grey-01: #E5E7EF;      /* divider */
+  --zf-grey-00: #F4F6FA;      /* canvas */
+
+  /* ---------- Semantic ---------- */
+  --zf-text:           var(--zf-midnight);
+  --zf-text-muted:     var(--zf-grey-04);
+  --zf-text-subtle:    var(--zf-grey-03);
+  --zf-text-on-dark:   #FFFFFF;
+
+  --zf-bg:             #FFFFFF;
+  --zf-bg-muted:       var(--zf-grey-00);
+  --zf-bg-inverse:     var(--zf-midnight);
+
+  --zf-border:         var(--zf-grey-01);
+  --zf-border-strong:  var(--zf-grey-02);
+
+  --zf-action:         var(--zf-blue);
+  --zf-action-hover:   #0860D6;
+  --zf-action-active:  #0752B8;
+
+  --zf-success:        #16A34A;
+  --zf-warning:        #F59E0B;
+  --zf-danger:         #DC2626;
+
+  /* ---------- Gradients ---------- */
+  --zf-gradient-bv:  linear-gradient(180deg, #096FF6 0%, #8F52F7 100%);
+  --zf-gradient-vp:  linear-gradient(180deg, #8F52F7 0%, #E83C78 100%);
+  --zf-gradient-bvp: linear-gradient(180deg, #096FF6 0%, #8F52F7 50%, #E83C78 100%);
+  --zf-gradient-bvp-h: linear-gradient(90deg, #096FF6 0%, #8F52F7 50%, #E83C78 100%);
+  /* The brand "swoosh" — pink→blue (used for the logomark gradient) */
+  --zf-gradient-mark: linear-gradient(180deg, #E83C78 0%, #096FF6 100%);
+
+  /* ---------- Type — families ---------- */
+  --zf-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --zf-font-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --zf-font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---------- Type — heading scale (display) ---------- */
+  --zf-h1-size: 48px; --zf-h1-line: 56px; --zf-h1-track: -1.2px; --zf-h1-weight: 700;
+  --zf-h2-size: 36px; --zf-h2-line: 44px; --zf-h2-track: -0.8px; --zf-h2-weight: 700;
+  --zf-h3-size: 28px; --zf-h3-line: 36px; --zf-h3-track: -0.4px; --zf-h3-weight: 600;
+  --zf-h4-size: 22px; --zf-h4-line: 30px; --zf-h4-track: -0.2px; --zf-h4-weight: 600;
+  --zf-h5-size: 18px; --zf-h5-line: 26px; --zf-h5-track: 0;      --zf-h5-weight: 500;
+  --zf-subtitle-size: 16px; --zf-subtitle-line: 24px; --zf-subtitle-weight: 400;
+
+  /* ---------- Type — body / UI (Inter) ---------- */
+  --zf-body-lg-size: 18px; --zf-body-lg-line: 28px;
+  --zf-body-size:    16px; --zf-body-line:    24px;
+  --zf-body-sm-size: 14px; --zf-body-sm-line: 20px;
+  --zf-button-size:  14px; --zf-button-line:  20px; --zf-button-track: 0.2px;
+  --zf-label-size:   12px; --zf-label-line:   16px; --zf-label-track:  0.8px;
+  --zf-caption-size: 12px; --zf-caption-line: 16px; --zf-caption-track: 0.2px;
+  --zf-overline-size:11px; --zf-overline-line:16px; --zf-overline-track: 1.5px;
+
+  /* ---------- Spacing scale (4px base) ---------- */
+  --zf-space-0:  0;
+  --zf-space-1:  4px;
+  --zf-space-2:  8px;
+  --zf-space-3:  12px;
+  --zf-space-4:  16px;
+  --zf-space-5:  20px;
+  --zf-space-6:  24px;
+  --zf-space-8:  32px;
+  --zf-space-10: 40px;
+  --zf-space-12: 48px;
+  --zf-space-16: 64px;
+  --zf-space-20: 80px;
+
+  /* ---------- Radius ---------- */
+  --zf-radius-xs: 4px;
+  --zf-radius-sm: 6px;
+  --zf-radius-md: 8px;
+  --zf-radius-lg: 12px;
+  --zf-radius-xl: 16px;
+  --zf-radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --zf-shadow-xs: 0 1px 2px rgba(12, 41, 78, 0.06);
+  --zf-shadow-sm: 0 1px 2px rgba(12, 41, 78, 0.06), 0 1px 3px rgba(12, 41, 78, 0.08);
+  --zf-shadow-md: 0 4px 8px rgba(12, 41, 78, 0.06), 0 2px 4px rgba(12, 41, 78, 0.05);
+  --zf-shadow-lg: 0 12px 24px rgba(12, 41, 78, 0.08), 0 4px 8px rgba(12, 41, 78, 0.06);
+  --zf-shadow-xl: 0 24px 48px rgba(12, 41, 78, 0.12), 0 8px 16px rgba(12, 41, 78, 0.08);
+  --zf-shadow-focus: 0 0 0 3px rgba(9, 111, 246, 0.25);
+
+  /* ---------- Motion ---------- */
+  --zf-ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --zf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --zf-dur-fast: 120ms;
+  --zf-dur:      200ms;
+  --zf-dur-slow: 320ms;
+}
+
+/* =============================================================
+   Base resets — opt in by adding class="zf" to a root element
+   ============================================================= */
+.zf, .zf * { box-sizing: border-box; }
+
+.zf {
+  font-family: var(--zf-font-body);
+  font-size: var(--zf-body-size);
+  line-height: var(--zf-body-line);
+  color: var(--zf-text);
+  background: var(--zf-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Type utilities */
+.zf-h1 { font-family: var(--zf-font-display); font-weight: var(--zf-h1-weight); font-size: var(--zf-h1-size); line-height: var(--zf-h1-line); letter-spacing: var(--zf-h1-track); color: var(--zf-text); margin: 0; }
+.zf-h2 { font-family: var(--zf-font-display); font-weight: var(--zf-h2-weight); font-size: var(--zf-h2-size); line-height: var(--zf-h2-line); letter-spacing: var(--zf-h2-track); color: var(--zf-text); margin: 0; }
+.zf-h3 { font-family: var(--zf-font-display); font-weight: var(--zf-h3-weight); font-size: var(--zf-h3-size); line-height: var(--zf-h3-line); letter-spacing: var(--zf-h3-track); color: var(--zf-text); margin: 0; }
+.zf-h4 { font-family: var(--zf-font-display); font-weight: var(--zf-h4-weight); font-size: var(--zf-h4-size); line-height: var(--zf-h4-line); letter-spacing: var(--zf-h4-track); color: var(--zf-text); margin: 0; }
+.zf-h5 { font-family: var(--zf-font-display); font-weight: var(--zf-h5-weight); font-size: var(--zf-h5-size); line-height: var(--zf-h5-line); color: var(--zf-text); margin: 0; }
+.zf-subtitle { font-family: var(--zf-font-display); font-weight: 400; font-size: var(--zf-subtitle-size); line-height: var(--zf-subtitle-line); color: var(--zf-text-muted); margin: 0; }
+
+.zf-body-lg { font-size: var(--zf-body-lg-size); line-height: var(--zf-body-lg-line); }
+.zf-body    { font-size: var(--zf-body-size);    line-height: var(--zf-body-line); }
+.zf-body-sm { font-size: var(--zf-body-sm-size); line-height: var(--zf-body-sm-line); }
+.zf-body-bold { font-weight: 600; }
+
+.zf-overline { font-size: var(--zf-overline-size); line-height: var(--zf-overline-line); letter-spacing: var(--zf-overline-track); text-transform: uppercase; font-weight: 500; color: var(--zf-text-muted); }
+.zf-label    { font-size: var(--zf-label-size); line-height: var(--zf-label-line); letter-spacing: var(--zf-label-track); text-transform: uppercase; font-weight: 600; color: var(--zf-text-muted); }
+.zf-caption  { font-size: var(--zf-caption-size); line-height: var(--zf-caption-line); letter-spacing: var(--zf-caption-track); color: var(--zf-text-muted); }
+
+/* Mono link — use sparingly */
+.zf-link { color: var(--zf-action); text-decoration: none; font-weight: 500; }
+.zf-link:hover { text-decoration: underline; }
+
+/* =============================================================
+   Components — opt-in classes
+   ============================================================= */
+
+/* ---- Buttons ---- */
+.zf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--zf-font-body);
+  font-weight: 600;
+  font-size: var(--zf-button-size);
+  line-height: var(--zf-button-line);
+  letter-spacing: var(--zf-button-track);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--zf-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--zf-text);
+  cursor: pointer;
+  transition: background var(--zf-dur) var(--zf-ease-out),
+              border-color var(--zf-dur) var(--zf-ease-out),
+              color var(--zf-dur) var(--zf-ease-out),
+              box-shadow var(--zf-dur) var(--zf-ease-out),
+              transform var(--zf-dur-fast) var(--zf-ease-out);
+  white-space: nowrap;
+}
+.zf-btn:focus-visible { outline: none; box-shadow: var(--zf-shadow-focus); }
+.zf-btn:disabled, .zf-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+.zf-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: var(--zf-radius-sm); }
+.zf-btn--lg { height: 48px; padding: 0 20px; font-size: 15px; }
+
+.zf-btn--primary {
+  background: var(--zf-action);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(9,111,246,0.30);
+}
+.zf-btn--primary:hover { background: var(--zf-action-hover); }
+.zf-btn--primary:active { background: var(--zf-action-active); transform: translateY(1px); }
+
+.zf-btn--secondary {
+  background: #fff;
+  color: var(--zf-text);
+  border-color: var(--zf-border-strong);
+}
+.zf-btn--secondary:hover { background: var(--zf-bg-muted); border-color: var(--zf-grey-03); }
+
+.zf-btn--ghost { background: transparent; color: var(--zf-text); }
+.zf-btn--ghost:hover { background: var(--zf-bg-muted); }
+
+.zf-btn--danger { background: var(--zf-danger); color: #fff; }
+.zf-btn--danger:hover { background: #B91C1C; }
+
+.zf-btn--gradient {
+  background: var(--zf-gradient-bvp-h);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(143, 82, 247, 0.35);
+}
+.zf-btn--gradient:hover { filter: brightness(1.05); }
+
+/* ---- Input ---- */
+.zf-input, .zf-textarea, .zf-select {
+  width: 100%;
+  font-family: var(--zf-font-body);
+  font-size: var(--zf-body-size);
+  line-height: var(--zf-body-line);
+  color: var(--zf-text);
+  background: #fff;
+  border: 1px solid var(--zf-border-strong);
+  border-radius: var(--zf-radius-md);
+  padding: 9px 12px;
+  transition: border-color var(--zf-dur) var(--zf-ease-out), box-shadow var(--zf-dur) var(--zf-ease-out);
+}
+.zf-input::placeholder, .zf-textarea::placeholder { color: var(--zf-text-subtle); }
+.zf-input:hover, .zf-textarea:hover, .zf-select:hover { border-color: var(--zf-grey-03); }
+.zf-input:focus, .zf-textarea:focus, .zf-select:focus {
+  outline: none;
+  border-color: var(--zf-action);
+  box-shadow: var(--zf-shadow-focus);
+}
+.zf-textarea { resize: vertical; min-height: 88px; }
+
+/* ---- Card ---- */
+.zf-card {
+  background: #fff;
+  border: 1px solid var(--zf-border);
+  border-radius: var(--zf-radius-lg);
+  box-shadow: var(--zf-shadow-sm);
+}
+
+/* ---- Badge ---- */
+.zf-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border-radius: var(--zf-radius-pill);
+  background: var(--zf-grey-01);
+  color: var(--zf-text);
+}
+.zf-badge--blue   { background: rgba(9,111,246,0.12);  color: var(--zf-blue); }
+.zf-badge--violet { background: rgba(143,82,247,0.14); color: var(--zf-violet); }
+.zf-badge--pink   { background: rgba(232,60,120,0.14); color: var(--zf-pink); }
+.zf-badge--green  { background: rgba(22,163,74,0.14);  color: var(--zf-success); }
+.zf-badge--amber  { background: rgba(245,158,11,0.16); color: #B45309; }
+.zf-badge--red    { background: rgba(220,38,38,0.12);  color: var(--zf-danger); }
+
+.zf-badge .zf-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ---- Avatar ---- */
+.zf-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--zf-gradient-bvp);
+  color: #fff;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.4px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(12,41,78,0.06);
+}
+.zf-avatar--sm { width: 24px; height: 24px; font-size: 10px; }
+.zf-avatar--lg { width: 40px; height: 40px; font-size: 14px; }
+
+/* ---- Divider ---- */
+.zf-divider { height: 1px; background: var(--zf-border); width: 100%; }
+
+/* ---- Tab ---- */
+.zf-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--zf-bg-muted); border-radius: var(--zf-radius-md); }
+.zf-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--zf-radius-sm);
+  font-size: 13px; font-weight: 600;
+  color: var(--zf-text-muted);
+  cursor: pointer; border: 0; background: transparent;
+}
+.zf-tab[aria-selected="true"] { background: #fff; color: var(--zf-text); box-shadow: var(--zf-shadow-xs); }

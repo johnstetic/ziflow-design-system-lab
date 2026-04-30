@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Components — Ziflow Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 20px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .head h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; letter-spacing: -1.2px; margin: 0; }
+  .head p  { font-family: var(--zf-font-display); font-size: 18px; color: var(--zf-text-muted); margin: 6px 0 0; max-width: 60ch; }
+
+  section { margin-top: 56px; }
+  section > h2 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.4px; margin: 0 0 4px; }
+  section > p.k { font-family: var(--zf-font-display); color: var(--zf-text-muted); font-size: 16px; margin: 0 0 20px; }
+
+  .panel { background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-lg); padding: 32px; }
+  .panel + .panel { margin-top: 12px; }
+  .panel h3 { font-family: var(--zf-font-display); font-weight: 600; font-size: 18px; margin: 0 0 16px; letter-spacing: -0.2px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .row + .row { margin-top: 16px; }
+  .ovl { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--zf-text-subtle); font-weight: 600; margin-right: 12px; min-width: 80px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  /* Comment thread mock */
+  .thread { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+  .comment { display: flex; gap: 12px; }
+  .comment .body { flex: 1; }
+  .comment .body .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--zf-text-muted); margin-bottom: 4px; }
+  .comment .body .meta b { color: var(--zf-text); font-weight: 600; font-size: 13px; }
+  .comment .body .text { font-size: 14px; line-height: 1.5; }
+  .comment .body .actions { margin-top: 8px; display: flex; gap: 12px; }
+  .comment .body .actions a { font-size: 12px; color: var(--zf-text-muted); text-decoration: none; font-weight: 600; }
+  .comment .body .actions a:hover { color: var(--zf-action); }
+
+  /* Annotation pin */
+  .pin {
+    width: 28px; height: 28px; border-radius: 50% 50% 50% 4px;
+    background: var(--zf-blue); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 6px rgba(9,111,246,0.4), 0 0 0 2px #fff;
+  }
+  .pin span { transform: rotate(45deg); font-size: 12px; font-weight: 700; font-family: var(--zf-font-body); }
+
+  /* Approval bar */
+  .approval {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--zf-midnight); color: #fff;
+    border-radius: var(--zf-radius-md);
+    padding: 14px 18px;
+    gap: 16px;
+  }
+  .approval .left { display: flex; align-items: center; gap: 12px; }
+  .approval .left .ovl { color: rgba(255,255,255,0.6); margin: 0; }
+  .approval .left .t { font-family: var(--zf-font-display); font-weight: 600; font-size: 15px; }
+
+  /* Toggle */
+  .toggle {
+    width: 36px; height: 20px; border-radius: 999px; background: var(--zf-grey-02);
+    position: relative; cursor: pointer; transition: background 200ms;
+  }
+  .toggle::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    background: #fff; border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(12,41,78,0.2);
+    transition: left 200ms;
+  }
+  .toggle.on { background: var(--zf-blue); }
+  .toggle.on::after { left: 18px; }
+
+  /* Status row */
+  .status-list { display: flex; flex-direction: column; gap: 8px; }
+  .status-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; background: var(--zf-bg-muted); border-radius: var(--zf-radius-md);
+    font-size: 14px;
+  }
+  .status-row .nm { font-family: var(--zf-font-display); font-weight: 600; flex: 1; }
+
+  /* Form preview */
+  .form { max-width: 360px; display: flex; flex-direction: column; gap: 14px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; Components</div>
+  <header class="head">
+    <h1>Components</h1>
+    <p>The kit. Every Ziflow surface is built from this list — buttons, inputs, badges, avatars, and the proofing-specific patterns that make us, us.</p>
+  </header>
+
+  <section>
+    <h2>Buttons</h2>
+    <p class="k">One primary per view. Secondary for parallel actions. Gradient is reserved for marketing CTAs.</p>
+    <div class="panel">
+      <h3>Variants</h3>
+      <div class="row"><span class="ovl">Variant</span>
+        <button class="zf-btn zf-btn--primary">Approve</button>
+        <button class="zf-btn zf-btn--secondary">Request changes</button>
+        <button class="zf-btn zf-btn--ghost">Cancel</button>
+        <button class="zf-btn zf-btn--danger">Reject version</button>
+        <button class="zf-btn zf-btn--gradient">Start free trial</button>
+      </div>
+      <div class="row"><span class="ovl">Sizes</span>
+        <button class="zf-btn zf-btn--primary zf-btn--sm">Send</button>
+        <button class="zf-btn zf-btn--primary">Send for review</button>
+        <button class="zf-btn zf-btn--primary zf-btn--lg">Send for review</button>
+      </div>
+      <div class="row"><span class="ovl">States</span>
+        <button class="zf-btn zf-btn--primary">Default</button>
+        <button class="zf-btn zf-btn--primary" style="background:var(--zf-action-hover)">Hover</button>
+        <button class="zf-btn zf-btn--primary" style="box-shadow: var(--zf-shadow-focus)">Focus</button>
+        <button class="zf-btn zf-btn--primary" disabled>Disabled</button>
+      </div>
+      <div class="row"><span class="ovl">With icon</span>
+        <button class="zf-btn zf-btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          Approve this version
+        </button>
+        <button class="zf-btn zf-btn--secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Add comment
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inputs</h2>
+    <p class="k">Borders are calm; focus is loud. The 3 px focus ring is non-negotiable.</p>
+    <div class="panel">
+      <div class="form">
+        <label>
+          <span class="zf-label">Email</span>
+          <input class="zf-input" type="email" placeholder="you@studio.com" value="anya@studio.com"/>
+        </label>
+        <label>
+          <span class="zf-label">Project name</span>
+          <input class="zf-input" placeholder="Q3 Brand Launch"/>
+        </label>
+        <label>
+          <span class="zf-label">Notes for reviewers</span>
+          <textarea class="zf-textarea" placeholder="Round 3 — focus on the hero composition."></textarea>
+        </label>
+        <div class="row">
+          <button class="zf-btn zf-btn--primary">Send for review</button>
+          <button class="zf-btn zf-btn--ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Badges &amp; pills</h2>
+    <p class="k">Status, category, and counts. Always paired with a dot or icon for quick scanning.</p>
+    <div class="panel">
+      <div class="row">
+        <span class="zf-badge zf-badge--blue"><span class="zf-dot"></span>In review</span>
+        <span class="zf-badge zf-badge--green"><span class="zf-dot"></span>Approved</span>
+        <span class="zf-badge zf-badge--amber"><span class="zf-dot"></span>Changes requested</span>
+        <span class="zf-badge zf-badge--red"><span class="zf-dot"></span>Rejected</span>
+        <span class="zf-badge zf-badge--violet"><span class="zf-dot"></span>Round 3</span>
+        <span class="zf-badge zf-badge--pink"><span class="zf-dot"></span>New version</span>
+        <span class="zf-badge">Draft</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Avatars</h2>
+    <p class="k">Initials on the brand gradient by default. Photos when available.</p>
+    <div class="panel">
+      <div class="row">
+        <span class="zf-avatar zf-avatar--sm">AK</span>
+        <span class="zf-avatar">AK</span>
+        <span class="zf-avatar zf-avatar--lg">AK</span>
+        <span class="zf-avatar" style="background:var(--zf-violet)">JM</span>
+        <span class="zf-avatar" style="background:var(--zf-pink)">SR</span>
+        <span class="zf-avatar" style="background:var(--zf-midnight)">DK</span>
+        <span style="display:inline-flex">
+          <span class="zf-avatar" style="background:var(--zf-violet);margin-right:-8px;z-index:3">JM</span>
+          <span class="zf-avatar" style="background:var(--zf-pink);margin-right:-8px;z-index:2">SR</span>
+          <span class="zf-avatar" style="background:var(--zf-midnight);margin-right:-8px;z-index:1">DK</span>
+          <span class="zf-avatar" style="background:#fff;color:var(--zf-text-muted);font-size:11px;border-color:#fff">+4</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabs &amp; toggles</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Tabs</h3>
+        <div class="zf-tabs" role="tablist">
+          <button class="zf-tab" aria-selected="true">Comments <span class="zf-badge zf-badge--blue" style="height:18px;font-size:11px;margin-left:4px">12</span></button>
+          <button class="zf-tab">Versions</button>
+          <button class="zf-tab">Activity</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Toggles</h3>
+        <div class="row">
+          <span style="font-size:14px">Notify reviewers</span>
+          <span class="toggle on"></span>
+          <span style="margin-left:24px;font-size:14px">Lock comments</span>
+          <span class="toggle"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cards</h2>
+    <div class="grid3">
+      <div class="zf-card" style="padding:20px">
+        <span class="zf-badge zf-badge--blue"><span class="zf-dot"></span>In review</span>
+        <h4 class="zf-h4" style="margin-top:12px">Q3 Hero — v3</h4>
+        <p class="zf-body-sm" style="color:var(--zf-text-muted);margin:6px 0 16px">12 comments · 2 unresolved · due Friday</p>
+        <div class="row">
+          <span style="display:inline-flex">
+            <span class="zf-avatar zf-avatar--sm" style="margin-right:-6px">JM</span>
+            <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-pink);margin-right:-6px">SR</span>
+            <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-midnight)">DK</span>
+          </span>
+          <span style="margin-left:auto;font-size:12px;color:var(--zf-text-muted)">Round 3</span>
+        </div>
+      </div>
+      <div class="zf-card" style="padding:20px">
+        <span class="zf-badge zf-badge--green"><span class="zf-dot"></span>Approved</span>
+        <h4 class="zf-h4" style="margin-top:12px">Email — Welcome</h4>
+        <p class="zf-body-sm" style="color:var(--zf-text-muted);margin:6px 0 16px">Approved by 4 of 4 · 1 hour ago</p>
+        <div class="row"><span style="font-size:12px;color:var(--zf-text-muted)">Ready to ship</span></div>
+      </div>
+      <div class="zf-card" style="padding:20px">
+        <span class="zf-badge zf-badge--amber"><span class="zf-dot"></span>Changes requested</span>
+        <h4 class="zf-h4" style="margin-top:12px">Brand video — 30s</h4>
+        <p class="zf-body-sm" style="color:var(--zf-text-muted);margin:6px 0 16px">3 comments · captions feedback from Marcus</p>
+        <button class="zf-btn zf-btn--secondary zf-btn--sm">Open proof</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proofing patterns</h2>
+    <p class="k">Specific to Ziflow — the building blocks of a review surface.</p>
+
+    <div class="panel" style="margin-bottom:12px">
+      <h3>Annotation pins</h3>
+      <div class="row" style="gap:24px">
+        <span class="pin"><span>1</span></span>
+        <span class="pin" style="background:var(--zf-violet)"><span>2</span></span>
+        <span class="pin" style="background:var(--zf-pink)"><span>3</span></span>
+        <span class="pin" style="background:#16A34A"><span>✓</span></span>
+        <span class="pin" style="background:var(--zf-grey-04)"><span>?</span></span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3>Comment thread</h3>
+        <div class="thread">
+          <div class="comment">
+            <span class="zf-avatar" style="background:var(--zf-violet)">JM</span>
+            <div class="body">
+              <div class="meta"><b>Jamal M.</b><span>· Pin #3 · 4m ago</span></div>
+              <div class="text">The hero copy feels heavy at this size. Can we try Bricolage Medium and tighten the tracking?</div>
+              <div class="actions"><a href="#">Reply</a><a href="#">Resolve</a></div>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="zf-avatar" style="background:var(--zf-pink)">SR</span>
+            <div class="body">
+              <div class="meta"><b>Sara R.</b><span>· just now</span></div>
+              <div class="text">Agreed. Pushing v4 now — give me 10 min.</div>
+              <div class="actions"><a href="#">Reply</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Reviewer status</h3>
+        <div class="status-list">
+          <div class="status-row"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-violet)">JM</span><span class="nm">Jamal Morton</span><span class="zf-badge zf-badge--green"><span class="zf-dot"></span>Approved</span></div>
+          <div class="status-row"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-pink)">SR</span><span class="nm">Sara Ramirez</span><span class="zf-badge zf-badge--amber"><span class="zf-dot"></span>Changes</span></div>
+          <div class="status-row"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-midnight)">DK</span><span class="nm">Dana Kim</span><span class="zf-badge zf-badge--blue"><span class="zf-dot"></span>Reviewing</span></div>
+          <div class="status-row"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-grey-04)">MO</span><span class="nm">Marcus Okafor</span><span class="zf-badge"><span class="zf-dot"></span>Pending</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h3>Approval bar</h3>
+      <div class="approval">
+        <div class="left">
+          <span class="ovl">Round 3 · v4</span>
+          <span class="t">Are you ready to approve this version?</span>
+        </div>
+        <div class="row">
+          <button class="zf-btn zf-btn--ghost" style="color:#fff;border-color:rgba(255,255,255,0.2)">Request changes</button>
+          <button class="zf-btn zf-btn--primary">Approve</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

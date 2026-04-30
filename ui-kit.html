@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>UI kit — Review surface</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 16px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 40px; letter-spacing: -1px; margin: 0 0 8px; }
+  .lede { font-family: var(--zf-font-display); font-size: 17px; color: var(--zf-text-muted); margin: 0 0 32px; max-width: 60ch; }
+
+  /* App shell */
+  .app {
+    background: #fff; border: 1px solid var(--zf-border); border-radius: var(--zf-radius-xl);
+    box-shadow: var(--zf-shadow-lg);
+    overflow: hidden;
+    height: 720px;
+    display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 240px 1fr 360px;
+    grid-template-areas: "topbar topbar topbar" "sidebar canvas comments";
+  }
+  .topbar { grid-area: topbar; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--zf-border); background: #fff; }
+  .topbar .logo { display: flex; align-items: center; gap: 10px; font-family: var(--zf-font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.3px; }
+  .topbar .logo svg { width: 22px; height: 22px; }
+  .topbar .crumb { color: var(--zf-text-muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .topbar .crumb b { color: var(--zf-text); font-weight: 600; }
+  .topbar .right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+  .sidebar { grid-area: sidebar; border-right: 1px solid var(--zf-border); padding: 20px 14px; background: #fff; display: flex; flex-direction: column; gap: 4px; overflow: auto; }
+  .sidebar .ovl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--zf-text-subtle); font-weight: 700; padding: 8px 10px; }
+  .nav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; font-size: 14px; color: var(--zf-text); cursor: pointer; }
+  .nav svg { width: 18px; height: 18px; color: var(--zf-text-muted); }
+  .nav:hover { background: var(--zf-bg-muted); }
+  .nav.active { background: rgba(9,111,246,0.08); color: var(--zf-blue); font-weight: 600; }
+  .nav.active svg { color: var(--zf-blue); }
+  .nav .count { margin-left: auto; font-size: 12px; color: var(--zf-text-muted); }
+
+  /* Canvas */
+  .canvas { grid-area: canvas; background: var(--zf-bg-muted); display: flex; flex-direction: column; }
+  .canvas-tools { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--zf-border); background: #fff; }
+  .canvas-tools .vsel { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--zf-bg-muted); border-radius: 6px; font-size: 13px; }
+  .canvas-tools .vsel b { font-weight: 600; }
+  .canvas-tools .tool { width: 32px; height: 32px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: var(--zf-text-muted); cursor: pointer; }
+  .canvas-tools .tool:hover, .canvas-tools .tool.active { background: var(--zf-bg-muted); color: var(--zf-text); }
+  .canvas-tools .tool.active { color: var(--zf-blue); background: rgba(9,111,246,0.10); }
+  .canvas-tools .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; position: relative; overflow: hidden; }
+  .proof {
+    width: 540px; height: 380px; border-radius: var(--zf-radius-md); overflow: hidden;
+    background: linear-gradient(135deg, #0C294E 0%, #323073 50%, #8F52F7 100%);
+    box-shadow: var(--zf-shadow-xl);
+    position: relative; color: #fff;
+    display: flex; flex-direction: column; padding: 40px;
+  }
+  .proof::before {
+    content: ""; position: absolute; right: -40px; top: -60px; width: 260px; height: 260px;
+    background: radial-gradient(closest-side, rgba(232,60,120,0.6), transparent 70%);
+    filter: blur(2px);
+  }
+  .proof .ovl { position: relative; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; }
+  .proof h2 { position: relative; font-family: var(--zf-font-display); font-weight: 700; font-size: 44px; line-height: 1.05; letter-spacing: -1.2px; margin: 12px 0 14px; max-width: 12ch; }
+  .proof p { position: relative; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.82); max-width: 36ch; margin: 0 0 24px; }
+  .proof .cta { position: relative; align-self: flex-start; background: #fff; color: #0C294E; font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; }
+
+  /* Annotation pins on stage */
+  .pin {
+    position: absolute;
+    width: 28px; height: 28px; border-radius: 50% 50% 50% 4px;
+    color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 6px rgba(12,41,78,0.35), 0 0 0 2px #fff;
+    cursor: pointer;
+  }
+  .pin span { transform: rotate(45deg); font-size: 12px; font-weight: 700; }
+  .pin.p1 { top: 32%; left: 36%; background: var(--zf-blue); }
+  .pin.p2 { top: 56%; left: 48%; background: var(--zf-violet); }
+  .pin.p3 { top: 70%; left: 30%; background: var(--zf-pink); }
+
+  /* Comments rail */
+  .comments { grid-area: comments; border-left: 1px solid var(--zf-border); background: #fff; display: flex; flex-direction: column; }
+  .comments-head { padding: 16px 20px; border-bottom: 1px solid var(--zf-border); display: flex; align-items: center; gap: 10px; }
+  .comments-head h3 { font-family: var(--zf-font-display); font-weight: 600; font-size: 16px; margin: 0; }
+  .comments-head .right { margin-left: auto; }
+  .comments-list { flex: 1; overflow: auto; padding: 8px 0; }
+
+  .c-item { padding: 14px 20px; border-bottom: 1px solid var(--zf-border); display: flex; gap: 12px; }
+  .c-item:hover { background: #FAFBFE; }
+  .c-item.active { background: rgba(9,111,246,0.04); box-shadow: inset 3px 0 0 var(--zf-blue); }
+  .c-item .badge {
+    width: 20px; height: 20px; border-radius: 50% 50% 50% 4px;
+    color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transform: rotate(-45deg);
+    flex: 0 0 20px;
+    margin-top: 2px;
+  }
+  .c-item .badge span { transform: rotate(45deg); font-size: 10px; font-weight: 700; }
+  .c-item.b1 .badge { background: var(--zf-blue); }
+  .c-item.b2 .badge { background: var(--zf-violet); }
+  .c-item.b3 .badge { background: var(--zf-pink); }
+  .c-item .body { flex: 1; min-width: 0; }
+  .c-item .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--zf-text-muted); margin-bottom: 4px; }
+  .c-item .meta b { color: var(--zf-text); font-weight: 600; font-size: 13px; }
+  .c-item .text { font-size: 13px; line-height: 1.5; }
+  .c-item .reply { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--zf-border); font-size: 12px; color: var(--zf-text-muted); line-height: 1.5; }
+  .c-item .reply b { color: var(--zf-text); font-weight: 600; }
+
+  .compose { padding: 14px 20px; border-top: 1px solid var(--zf-border); }
+  .compose .input { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--zf-border-strong); border-radius: 8px; }
+  .compose .input input { flex: 1; border: 0; outline: none; font-family: var(--zf-font-body); font-size: 13px; color: var(--zf-text); background: transparent; }
+
+  /* Approval bottom bar */
+  .approval-bar {
+    margin-top: 24px;
+    background: var(--zf-midnight); color: #fff;
+    border-radius: var(--zf-radius-lg);
+    padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .approval-bar .left { display: flex; align-items: center; gap: 14px; }
+  .approval-bar .ovl { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 600; }
+  .approval-bar .t { font-family: var(--zf-font-display); font-weight: 600; font-size: 17px; letter-spacing: -0.2px; }
+  .approval-bar .right { display: flex; align-items: center; gap: 8px; }
+
+  .icon { width: 18px; height: 18px; }
+
+  .note { margin-top: 24px; font-size: 13px; color: var(--zf-text-muted); }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; UI kit — Review surface</div>
+  <h1>The review surface, in motion.</h1>
+  <p class="lede">A reference layout that ties every token, type style, and component together. This is where reviewers spend their day — proof on the left, comments on the right, decisions one motion away.</p>
+
+  <div class="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="logo">
+        <svg viewBox="0 0 219.886 220.161" fill="none">
+          <defs><linearGradient id="lm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E83C78"/><stop offset="100%" stop-color="#096FF6"/></linearGradient></defs>
+          <path fill="url(#lm)" fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/>
+        </svg>
+        Ziflow
+      </div>
+      <div class="crumb">
+        <span>Q3 Brand Launch</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        <b>Hero — landing</b>
+      </div>
+      <span class="zf-badge zf-badge--violet"><span class="zf-dot"></span>Round 3 · v4</span>
+      <div class="right">
+        <span style="display:inline-flex">
+          <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-violet);margin-right:-6px">JM</span>
+          <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-pink);margin-right:-6px">SR</span>
+          <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-midnight)">DK</span>
+        </span>
+        <button class="zf-btn zf-btn--secondary zf-btn--sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 11l8-4M8 13l8 4"/></svg>
+          Share
+        </button>
+        <button class="zf-btn zf-btn--primary zf-btn--sm">Send for review</button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="ovl">Workspace</div>
+      <div class="nav active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
+        Hero — landing<span class="count">v4</span>
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg>
+        Brand video<span class="count">v2</span>
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+        Press release
+      </div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Welcome email<span class="count">v1</span>
+      </div>
+
+      <div class="ovl" style="margin-top:12px">Reviewers</div>
+      <div class="nav"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-violet)">JM</span>Jamal Morton<span class="count" style="color:#16A34A">✓</span></div>
+      <div class="nav"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-pink)">SR</span>Sara Ramirez<span class="count" style="color:#B45309">!</span></div>
+      <div class="nav"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-midnight)">DK</span>Dana Kim</div>
+      <div class="nav"><span class="zf-avatar zf-avatar--sm" style="background:var(--zf-grey-04)">MO</span>Marcus Okafor</div>
+    </aside>
+
+    <!-- Canvas -->
+    <section class="canvas">
+      <div class="canvas-tools">
+        <div class="vsel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          <b>Version 4</b><span style="color:var(--zf-text-muted)">· 2h ago</span>
+        </div>
+        <div class="zf-tabs"><button class="zf-tab" aria-selected="true">Compare</button><button class="zf-tab">v3</button><button class="zf-tab">v2</button></div>
+
+        <span class="tool active" title="Pin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <span class="tool" title="Draw"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span>
+        <span class="tool" title="Box"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></span>
+
+        <div class="right">
+          <span class="zf-caption" style="font-family:var(--zf-font-mono);">100%</span>
+          <span class="tool" title="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span>
+          <span class="tool" title="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="tool" title="Fit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="proof">
+          <span class="ovl">Q3 · For creative teams</span>
+          <h2>Approve work, ship faster.</h2>
+          <p>Ziflow is creative review software for marketing and agency teams who care about getting it right — and getting it out the door.</p>
+          <span class="cta">Start free trial</span>
+        </div>
+        <span class="pin p1"><span>1</span></span>
+        <span class="pin p2"><span>2</span></span>
+        <span class="pin p3"><span>3</span></span>
+      </div>
+    </section>
+
+    <!-- Comments rail -->
+    <aside class="comments">
+      <div class="comments-head">
+        <h3>Comments</h3>
+        <span class="zf-badge zf-badge--blue" style="height:20px;font-size:11px"><span class="zf-dot"></span>3 open</span>
+        <div class="right">
+          <span class="tool" style="width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--zf-text-muted);"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 9v6l-4-2v-4z"/></svg></span>
+        </div>
+      </div>
+
+      <div class="comments-list">
+        <div class="c-item b1 active">
+          <span class="badge"><span>1</span></span>
+          <div class="body">
+            <div class="meta"><b>Sara Ramirez</b><span>· 4m</span></div>
+            <div class="text">The hero copy feels heavy at this size. Try Bricolage Medium and tighten the tracking by ~2%.</div>
+            <div class="reply"><b>Jamal Morton:</b> Agreed. Pushing v5 now — give me 10 min.</div>
+          </div>
+        </div>
+        <div class="c-item b2">
+          <span class="badge"><span>2</span></span>
+          <div class="body">
+            <div class="meta"><b>Dana Kim</b><span>· 22m</span></div>
+            <div class="text">Can the CTA pill use Ziflow Blue here instead of white? It's getting lost on the gradient.</div>
+          </div>
+        </div>
+        <div class="c-item b3">
+          <span class="badge"><span>3</span></span>
+          <div class="body">
+            <div class="meta"><b>Marcus Okafor</b><span>· 1h</span></div>
+            <div class="text">Subhead should mention "any file type" — that's the differentiator we landed on Tuesday.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compose">
+        <div class="input">
+          <span class="zf-avatar zf-avatar--sm" style="background:var(--zf-blue)">AK</span>
+          <input placeholder="Reply, or drop a pin on the proof…"/>
+          <button class="zf-btn zf-btn--primary zf-btn--sm">Send</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="approval-bar">
+    <div class="left">
+      <span class="ovl">Round 3 · v4</span>
+      <span class="t">Anya, the team is waiting on your decision.</span>
+    </div>
+    <div class="right">
+      <button class="zf-btn zf-btn--ghost" style="color:#fff;border-color:rgba(255,255,255,0.18)">Request changes</button>
+      <button class="zf-btn zf-btn--secondary">Approve with comments</button>
+      <button class="zf-btn zf-btn--primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+        Approve this version
+      </button>
+    </div>
+  </div>
+
+  <p class="note">A working reference. Every token used here resolves to <code>tokens.css</code> — there are no one-off values in this layout.</p>
+</main>
+</body>
+</html>

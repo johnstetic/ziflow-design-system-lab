@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Ziflow Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 20px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .head h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; letter-spacing: -1.2px; margin: 0; }
+  .head p  { font-family: var(--zf-font-display); font-size: 18px; color: var(--zf-text-muted); margin: 6px 0 0; max-width: 60ch; }
+
+  /* ---- Hero showcase ---- */
+  .showcase {
+    margin-top: 40px;
+    border-radius: var(--zf-radius-xl);
+    padding: 80px 64px;
+    background: var(--zf-midnight);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .showcase::before {
+    content: ""; position: absolute; right: -120px; top: -120px;
+    width: 540px; height: 540px;
+    background: radial-gradient(closest-side, rgba(232,60,120,0.55), transparent 70%),
+                radial-gradient(closest-side at 30% 60%, rgba(143,82,247,0.45), transparent 70%);
+    filter: blur(6px);
+  }
+  .showcase::after {
+    content: ""; position: absolute; left: -160px; bottom: -160px;
+    width: 460px; height: 460px;
+    background: radial-gradient(closest-side, rgba(9,111,246,0.55), transparent 70%);
+  }
+  .showcase > * { position: relative; z-index: 1; }
+  .showcase .mark { display: flex; align-items: center; justify-content: center; }
+  .showcase .mark svg { width: 220px; height: auto; }
+  .showcase .copy .ovl { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 600; }
+  .showcase .copy h2 {
+    font-family: var(--zf-font-display); font-weight: 700;
+    font-size: 56px; line-height: 1.05; letter-spacing: -1.6px;
+    margin: 12px 0 16px;
+  }
+  .showcase .copy p { color: rgba(255,255,255,0.78); font-size: 16px; line-height: 1.6; max-width: 44ch; margin: 0; }
+
+  section { margin-top: 56px; }
+  section > h2 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.4px; margin: 0 0 4px; }
+  section > p.k { font-family: var(--zf-font-display); color: var(--zf-text-muted); font-size: 16px; margin: 0 0 20px; max-width: 60ch; }
+
+  /* ---- Lockups ---- */
+  .lockups { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  .stage {
+    border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    background: #fff;
+    padding: 56px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 220px;
+    position: relative;
+  }
+  .stage.dark { background: var(--zf-midnight); border-color: transparent; }
+  .stage.muted { background: var(--zf-bg-muted); }
+  .stage img, .stage svg.full { max-width: 80%; height: auto; display: block; }
+  .stage .label {
+    position: absolute; top: 14px; left: 16px;
+    font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700;
+    color: var(--zf-text-muted);
+  }
+  .stage.dark .label { color: rgba(255,255,255,0.65); }
+
+  /* ---- Mark variants ---- */
+  .marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .mark-cell {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 32px 20px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px;
+    min-height: 180px;
+  }
+  .mark-cell.dark { background: var(--zf-midnight); border-color: transparent; }
+  .mark-cell.muted { background: var(--zf-bg-muted); }
+  .mark-cell .swatch { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; flex: 0 0 72px; }
+  .mark-cell .swatch svg, .mark-cell .swatch img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .mark-cell .lbl { font-size: 12px; font-weight: 600; color: var(--zf-text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+  .mark-cell.dark .lbl { color: rgba(255,255,255,0.85); }
+
+  /* ---- Construction ---- */
+  .construction {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .construction .demo {
+    aspect-ratio: 1 / 1;
+    background:
+      linear-gradient(rgba(9,111,246,0.06) 1px, transparent 1px) 0 0 / 100% 12.5%,
+      linear-gradient(90deg, rgba(9,111,246,0.06) 1px, transparent 1px) 0 0 / 12.5% 100%,
+      var(--zf-bg-muted);
+    border-radius: var(--zf-radius-md);
+    position: relative;
+    padding: 14%;
+  }
+  .construction .demo::before {
+    content: ""; position: absolute; inset: 14%;
+    border: 1.5px dashed rgba(9,111,246,0.45);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .construction .demo svg { width: 100%; height: 100%; color: var(--zf-midnight); display: block; }
+  .construction .demo .x {
+    position: absolute; font-family: var(--zf-font-display); font-weight: 700; font-size: 13px;
+    color: var(--zf-blue);
+    background: #fff; padding: 2px 8px; border-radius: 4px;
+    border: 1px solid rgba(9,111,246,0.3);
+  }
+  .construction .demo .x.t { top: 4%; left: 50%; transform: translateX(-50%); }
+  .construction .demo .x.l { left: 4%; top: 50%; transform: translateY(-50%); }
+  .construction .demo .x.r { right: 4%; top: 50%; transform: translateY(-50%); }
+  .construction .demo .x.b { bottom: 4%; left: 50%; transform: translateX(-50%); }
+
+  .construction .copy h3 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .construction .copy p { font-size: 14px; line-height: 1.6; color: var(--zf-text-muted); margin: 0 0 14px; }
+  .construction .copy code { font-family: var(--zf-font-mono); font-size: 12px; background: var(--zf-bg-muted); padding: 2px 6px; border-radius: 4px; color: var(--zf-text); }
+  .construction .copy ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: var(--zf-text-muted); }
+  .construction .copy ul li b { color: var(--zf-text); font-weight: 600; }
+
+  /* ---- Sizing ---- */
+  .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .size-cell {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 24px; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center;
+    min-height: 160px;
+  }
+  .size-cell .meta { font-size: 12px; color: var(--zf-text-muted); font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+  .size-cell.disabled { background: repeating-linear-gradient(45deg, #FFF 0 8px, #FBE9F0 8px 16px); }
+  .size-cell.disabled .meta { color: #991B1B; }
+
+  /* ---- Misuse ---- */
+  .misuse { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mis {
+    border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    overflow: hidden;
+    background: #fff;
+  }
+  .mis .demo { padding: 40px; min-height: 160px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .mis .demo svg { max-width: 60%; max-height: 80%; display: block; }
+  .mis .demo .strike {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - 1.5px), rgba(220,38,38,0.7) calc(50% - 1px), rgba(220,38,38,0.7) calc(50% + 1px), transparent calc(50% + 1.5px));
+    pointer-events: none;
+  }
+  .mis .demo.bg-muted   { background: var(--zf-bg-muted); }
+  .mis .demo.bg-yellow  { background: #FFE066; }
+  .mis .demo.bg-photo   { background: linear-gradient(135deg, #4f5a6e 0%, #94a3b8 50%, #cbd5e1 100%); }
+  .mis .demo.bg-grad    { background: var(--zf-gradient-bvp-h); }
+  .mis .demo.bg-pink    { background: #FBE9F0; }
+  .mis .demo.skew svg   { transform: skewX(-12deg) scaleY(0.8); }
+  .mis .demo.recolor svg { color: #16A34A; }
+  .mis .demo.shadow svg  { filter: drop-shadow(0 8px 0 rgba(0,0,0,0.35)); }
+  .mis .cap {
+    padding: 14px 18px;
+    border-top: 1px solid var(--zf-border);
+    background: #fff;
+  }
+  .mis .cap .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 999px; background: rgba(220,38,38,0.10); color: #991B1B; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .mis .cap p { margin: 8px 0 0; font-size: 13px; color: var(--zf-text-muted); line-height: 1.5; }
+
+  /* ---- Tone strip ---- */
+  .tone {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg);
+    padding: 36px 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
+  }
+  .tone .col h4 { font-family: var(--zf-font-display); font-weight: 600; font-size: 18px; margin: 0 0 6px; letter-spacing: -0.2px; }
+  .tone .col .ovl { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--zf-blue); font-weight: 700; margin-bottom: 10px; }
+  .tone .col p { font-size: 13px; line-height: 1.55; color: var(--zf-text-muted); margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; Brand</div>
+  <header class="head">
+    <h1>Brand</h1>
+    <p>The mark, the wordmark, the gradient, and the rules that keep them recognisable from a 16px favicon to a billboard.</p>
+  </header>
+
+  <!-- Showcase -->
+  <div class="showcase">
+    <div class="copy">
+      <span class="ovl">The Ziflow mark</span>
+      <h2>A swoosh that signs the work.</h2>
+      <p>Three flowing terminals nod to the proofing loop — submit, review, approve. The pink-to-blue gradient is reserved for the mark and a handful of brand moments. Everywhere else, restraint.</p>
+    </div>
+    <div class="mark">
+      <svg viewBox="0 0 219.886 220.161" fill="none" aria-label="Ziflow logomark">
+        <defs><linearGradient id="hMark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E83C78"/><stop offset="100%" stop-color="#096FF6"/></linearGradient></defs>
+        <path fill="url(#hMark)" fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Brand voice strip -->
+  <section>
+    <h2>What the mark stands for</h2>
+    <p class="k">Four properties we test every brand application against.</p>
+    <div class="tone">
+      <div class="col"><div class="ovl">01</div><h4>Confident</h4><p>Bold weight, generous scale. The mark holds its own — never apologetic, never cute.</p></div>
+      <div class="col"><div class="ovl">02</div><h4>Fluid</h4><p>The three terminals echo motion — proofs flowing through review. The gradient runs in one direction, never radial.</p></div>
+      <div class="col"><div class="ovl">03</div><h4>Honest</h4><p>Geometric, evenly weighted strokes. Nothing decorative, nothing ironic.</p></div>
+      <div class="col"><div class="ovl">04</div><h4>Calm</h4><p>The wordmark sits in Midnight — not the gradient. The bright moment is the mark, then it gets out of the way.</p></div>
+    </div>
+  </section>
+
+  <!-- Lockups -->
+  <section>
+    <h2>Primary lockups</h2>
+    <p class="k">Use the full lockup whenever the artwork can fit it at 96px wide or larger.</p>
+    <div class="lockups">
+      <div class="stage">
+        <span class="label">Primary · Light</span>
+        <img src="assets/ziflow-logo-full.svg" alt="Ziflow logo on light"/>
+      </div>
+      <div class="stage dark">
+        <span class="label">Primary · Dark</span>
+        <svg viewBox="0 0 1113.998 228.131" class="full" fill="none" aria-label="Ziflow on Midnight">
+          <defs><linearGradient id="dMark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E83C78"/><stop offset="100%" stop-color="#096FF6"/></linearGradient></defs>
+          <g transform="translate(0,3.847)"><path fill="url(#dMark)" fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></g>
+          <g transform="translate(280.357,0)"><path fill="#FFFFFF" fill-rule="nonzero" d="M 491.719 60.743 C 439.222 60.743 407.338 98.949 407.338 144.3 C 407.338 189.651 439.222 228.131 491.719 228.131 C 544.767 228.131 576.375 189.651 576.375 144.3 C 576.375 98.949 544.492 60.743 491.719 60.743 Z M 491.719 190.751 C 465.608 190.751 451.04 169.312 451.04 144.3 C 451.04 119.563 465.608 98.124 491.719 98.124 C 518.106 98.124 532.673 119.563 532.673 144.3 C 532.673 169.312 518.106 190.751 491.719 190.751 Z M 344.121 3.848 L 386.174 3.848 L 386.174 223.734 L 344.121 223.734 L 344.121 3.848 Z M 299.044 0 C 311.138 0 321.858 2.749 329.554 6.597 L 321.033 37.655 C 317.735 35.182 313.062 34.357 307.565 34.357 C 295.746 34.357 287.775 42.053 287.775 57.445 L 287.775 64.866 L 301.793 64.866 C 311.963 64.866 320.208 73.112 320.208 83.282 C 320.208 93.451 311.963 101.697 301.793 101.697 L 287.775 101.697 L 287.775 223.734 L 245.722 223.734 L 245.722 101.697 L 219.336 101.697 L 219.336 65.141 L 245.722 65.141 L 245.722 57.72 C 245.447 20.339 268.26 0 299.044 0 Z M 195.698 65.141 L 195.698 224.009 L 153.645 224.009 L 153.645 65.141 L 195.698 65.141 Z M 196.798 21.989 C 196.798 34.082 186.903 43.977 174.534 43.977 C 162.441 43.977 152.546 34.082 152.546 21.989 C 152.546 9.895 162.441 0.275 174.534 0.275 C 186.903 0 196.798 9.62 196.798 21.989 Z M 833.641 65.141 L 826.495 88.779 L 824.846 94.276 L 785.267 224.009 L 740.19 224.009 L 706.383 115.44 L 672.575 224.009 L 627.499 224.009 L 579.124 65.141 L 622.002 65.141 L 652.236 171.786 L 687.143 65.141 L 725.073 65.141 L 759.98 171.786 L 789.664 65.141 L 833.641 65.141 Z M 55.796 187.178 L 130.007 187.178 L 130.007 223.734 L 0 223.734 L 0 192.4 L 71.738 101.147 L 0 101.147 L 0 64.591 L 128.633 64.591 L 128.633 94.826 L 55.796 187.178 Z"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mark variants -->
+  <section>
+    <h2>Mark variants</h2>
+    <p class="k">Use the icon-only mark for app icons, favicons, and any moment under 96px.</p>
+    <div class="marks">
+      <div class="mark-cell">
+        <div class="swatch"><img src="assets/ziflow-logomark.svg" alt=""/></div>
+        <div class="lbl">Gradient · Light</div>
+      </div>
+      <div class="mark-cell muted">
+        <div class="swatch"><img src="assets/ziflow-logomark.svg" alt=""/></div>
+        <div class="lbl">Gradient · Off-white</div>
+      </div>
+      <div class="mark-cell">
+        <div class="swatch" style="color: var(--zf-midnight)">
+          <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+        </div>
+        <div class="lbl">Solid · Midnight</div>
+      </div>
+      <div class="mark-cell dark">
+        <div class="swatch" style="color:#fff">
+          <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+        </div>
+        <div class="lbl">Reverse · White</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Construction & clear space -->
+  <section>
+    <h2>Construction &amp; clear space</h2>
+    <p class="k">Protect the mark with breathing room equal to the height of one terminal stroke.</p>
+    <div class="construction">
+      <div class="demo">
+        <span class="x t">x</span>
+        <span class="x l">x</span>
+        <span class="x r">x</span>
+        <span class="x b">x</span>
+        <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+      </div>
+      <div class="copy">
+        <h3>One terminal of room — every side.</h3>
+        <p>The minimum clear-space margin equals the height of a single terminal stroke (≈ <code>0.18 × mark height</code>). Nothing — type, image, edge of canvas — enters this zone.</p>
+        <ul>
+          <li><b>Underlying grid</b> — the mark sits on an 8×8 unit grid; never re-trace or rebuild it.</li>
+          <li><b>Stroke weight</b> — fixed by geometry; do not adjust to fake a lighter or heavier weight.</li>
+          <li><b>Optical alignment</b> — when paired with type, align to the wordmark cap-height, not the mark bounding box.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizing -->
+  <section>
+    <h2>Minimum sizes</h2>
+    <p class="k">Below these thresholds, switch to the next variant down — or skip the mark entirely.</p>
+    <div class="sizes">
+      <div class="size-cell">
+        <img src="assets/ziflow-logomark.svg" alt="" style="width:16px;height:16px;"/>
+        <div class="meta">Mark · 16 px min</div>
+      </div>
+      <div class="size-cell">
+        <img src="assets/ziflow-logomark.svg" alt="" style="width:32px;height:32px;"/>
+        <div class="meta">Mark · 32 px favicon</div>
+      </div>
+      <div class="size-cell">
+        <img src="assets/ziflow-logo-full.svg" alt="" style="width:96px;height:auto;"/>
+        <div class="meta">Lockup · 96 px min</div>
+      </div>
+      <div class="size-cell disabled">
+        <img src="assets/ziflow-logo-full.svg" alt="" style="width:64px;height:auto;opacity:0.5;"/>
+        <div class="meta">Too small — use mark</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misuse -->
+  <section>
+    <h2>Misuse</h2>
+    <p class="k">Six things we never do — even when they look fine in isolation.</p>
+    <div class="misuse">
+      <div class="mis">
+        <div class="demo bg-muted skew" style="color:var(--zf-midnight)">
+          <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Skew, stretch, or distort the geometry.</p></div>
+      </div>
+      <div class="mis">
+        <div class="demo recolor bg-muted">
+          <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Recolor with off-brand hues.</p></div>
+      </div>
+      <div class="mis">
+        <div class="demo bg-photo">
+          <img src="assets/ziflow-logomark.svg" alt="" style="width:50%;"/>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Place the mark over busy photography without a scrim.</p></div>
+      </div>
+      <div class="mis">
+        <div class="demo bg-yellow">
+          <img src="assets/ziflow-logomark.svg" alt="" style="width:50%;"/>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Use over high-saturation, low-contrast backgrounds.</p></div>
+      </div>
+      <div class="mis">
+        <div class="demo bg-muted" style="color:var(--zf-midnight)">
+          <svg viewBox="0 0 219.886 220.161" fill="none" stroke="currentColor" stroke-width="6">
+            <path d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/>
+          </svg>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Outline, stroke, or convert to a wireframe.</p></div>
+      </div>
+      <div class="mis">
+        <div class="demo bg-pink shadow" style="color:var(--zf-pink)">
+          <svg viewBox="0 0 219.886 220.161" fill="currentColor"><path fill-rule="nonzero" d="M 219.886 201.745 C 219.886 211.915 211.64 220.161 201.47 220.161 L 0 220.161 L 28.86 183.605 L 201.47 183.605 C 211.64 183.33 219.886 191.575 219.886 201.745 Z M 77.235 122.861 L 48.375 159.417 L 128.908 159.417 C 139.078 159.417 147.323 151.171 147.323 141.002 C 147.323 130.832 139.078 122.586 128.908 122.586 L 77.235 122.586 L 77.235 122.861 Z M 219.886 18.415 C 219.886 8.246 211.64 0 201.47 0 L 28.86 0 L 0 36.831 L 201.47 36.831 C 211.64 36.831 219.886 28.585 219.886 18.415 Z M 195.149 78.884 C 195.149 68.714 186.903 60.469 176.733 60.469 L 125.335 60.469 L 96.475 97.299 L 177.008 97.299 C 187.178 97.299 195.149 89.054 195.149 78.884 Z"/></svg>
+          <span class="strike"></span>
+        </div>
+        <div class="cap"><span class="pill">Don't</span><p>Add drop-shadows, glows, or fake 3D effects.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

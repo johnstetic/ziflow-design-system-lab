@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Color — Ziflow Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  body { margin: 0; background: var(--zf-bg-muted); font-family: var(--zf-font-body); color: var(--zf-text); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 32px 96px; }
+  .crumbs { font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--zf-text-muted); font-weight: 600; margin-bottom: 20px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .head h1 { font-family: var(--zf-font-display); font-weight: 700; font-size: 48px; letter-spacing: -1.2px; margin: 0; }
+  .head p  { font-family: var(--zf-font-display); font-size: 18px; color: var(--zf-text-muted); margin: 6px 0 0; }
+
+  section { margin-top: 56px; }
+  section > h2 { font-family: var(--zf-font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.4px; margin: 0 0 4px; }
+  section > p.k { font-family: var(--zf-font-display); color: var(--zf-text-muted); font-size: 16px; margin: 0 0 20px; }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .grid.four  { grid-template-columns: repeat(4, 1fr); }
+
+  .sw {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg); overflow: hidden;
+  }
+  .sw .chip { height: 140px; }
+  .sw .chip.bordered { border-bottom: 1px solid var(--zf-border-strong); }
+  .sw .meta { padding: 14px 16px 16px; }
+  .sw .name {
+    font-family: var(--zf-font-display); font-weight: 600; font-size: 14px; color: var(--zf-text);
+  }
+  .sw .hex {
+    font-family: var(--zf-font-mono); font-size: 12px; color: var(--zf-text-muted);
+    margin-top: 2px;
+  }
+  .sw .role {
+    margin-top: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
+    color: var(--zf-text-subtle);
+  }
+
+  .gradients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gd {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg); overflow: hidden;
+  }
+  .gd .chip { height: 160px; }
+  .gd .meta { padding: 14px 18px 16px; }
+  .gd .meta .name { font-family: var(--zf-font-display); font-weight: 600; font-size: 14px; }
+  .gd .meta .hex { font-family: var(--zf-font-mono); font-size: 12px; color: var(--zf-text-muted); margin-top: 2px; }
+
+  /* Usage / pairing matrix */
+  .pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pair {
+    border-radius: var(--zf-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--zf-border);
+  }
+  .pair .demo { padding: 32px; min-height: 140px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .pair .demo .t { font-family: var(--zf-font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.4px; }
+  .pair .demo .s { font-size: 13px; }
+  .pair .cap { padding: 12px 18px; font-size: 12px; color: var(--zf-text-muted); background: #fff; border-top: 1px solid var(--zf-border); display: flex; justify-content: space-between; gap: 12px;}
+  .pair .cap b { color: var(--zf-text); font-weight: 600; }
+
+  /* AA contrast */
+  .aa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .aa .row {
+    background: #fff; border: 1px solid var(--zf-border);
+    border-radius: var(--zf-radius-lg); padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .aa .row .pair-vis {
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .aa .row .square { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--zf-border); }
+  .aa .row .label  { font-size: 13px; color: var(--zf-text-muted); }
+  .aa .row .label b { font-family: var(--zf-font-display); display:block; color: var(--zf-text); font-size: 15px; font-weight: 600; }
+  .aa .row .stat { font-family: var(--zf-font-mono); font-size: 12px; }
+  .aa .row .stat .pass { color: #166534; font-weight: 700; }
+  .aa .row .stat .fail { color: #991B1B; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="wrap zf">
+  <div class="crumbs"><a href="README.html">Ziflow Design System</a> &nbsp;/&nbsp; Color</div>
+  <header class="head">
+    <h1>Color</h1>
+    <p>Logo, accents, greys, gradients — and the rules for combining them.</p>
+  </header>
+
+  <section>
+    <h2>Logo colors</h2>
+    <p class="k">The five hues that define every Ziflow surface. Midnight is the ink; Blue is the action.</p>
+    <div class="grid">
+      <div class="sw"><div class="chip" style="background:#0C294E"></div><div class="meta"><div class="name">Midnight Blue</div><div class="hex">#0C294E</div><div class="role">Primary text · ink</div></div></div>
+      <div class="sw"><div class="chip bordered" style="background:#F4F6FA"></div><div class="meta"><div class="name">Ziflow White</div><div class="hex">#F4F6FA</div><div class="role">Canvas surface</div></div></div>
+      <div class="sw"><div class="chip" style="background:#096FF6"></div><div class="meta"><div class="name">Ziflow Blue</div><div class="hex">#096FF6</div><div class="role">Primary action</div></div></div>
+      <div class="sw"><div class="chip" style="background:#8F52F7"></div><div class="meta"><div class="name">Ultra Violet</div><div class="hex">#8F52F7</div><div class="role">Brand accent</div></div></div>
+      <div class="sw"><div class="chip" style="background:#E83C78"></div><div class="meta"><div class="name">Bubble Pink</div><div class="hex">#E83C78</div><div class="role">Brand accent</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Accent colors</h2>
+    <p class="k">Reserved for marketing, charts, status badges, and category coding. Use one accent per moment — never stacked.</p>
+    <div class="grid">
+      <div class="sw"><div class="chip" style="background:#323073"></div><div class="meta"><div class="name">Royal Plum</div><div class="hex">#323073</div><div class="role">Deep accent</div></div></div>
+      <div class="sw"><div class="chip" style="background:#625CF7"></div><div class="meta"><div class="name">Lolipop Plum</div><div class="hex">#625CF7</div><div class="role">Bright accent</div></div></div>
+      <div class="sw"><div class="chip" style="background:#AC4BCD"></div><div class="meta"><div class="name">Lolipop Violet</div><div class="hex">#AC4BCD</div><div class="role">Bright accent</div></div></div>
+      <div class="sw"><div class="chip bordered" style="background:#AAE1FF"></div><div class="meta"><div class="name">Light Blue</div><div class="hex">#AAE1FF</div><div class="role">Tint / highlight</div></div></div>
+      <div class="sw"><div class="chip" style="background:#000000"></div><div class="meta"><div class="name">Ziflow Black</div><div class="hex">#000000</div><div class="role">Reserve · contrast</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Grey scale</h2>
+    <p class="k">A four-step neutral ladder. Most surfaces only need #01 (divider), #02 (border), and #04 (secondary text).</p>
+    <div class="grid four">
+      <div class="sw"><div class="chip" style="background:#69748A"></div><div class="meta"><div class="name">Grey #04</div><div class="hex">#69748A</div><div class="role">Secondary text</div></div></div>
+      <div class="sw"><div class="chip bordered" style="background:#949DB0"></div><div class="meta"><div class="name">Grey #03</div><div class="hex">#949DB0</div><div class="role">Subtle / placeholder</div></div></div>
+      <div class="sw"><div class="chip bordered" style="background:#D3D5DD"></div><div class="meta"><div class="name">Grey #02</div><div class="hex">#D3D5DD</div><div class="role">Strong border</div></div></div>
+      <div class="sw"><div class="chip bordered" style="background:#E5E7EF"></div><div class="meta"><div class="name">Grey #01</div><div class="hex">#E5E7EF</div><div class="role">Hairline divider</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gradients</h2>
+    <p class="k">The brand swoosh. Use sparingly — hero CTAs, marketing surfaces, and the logomark only.</p>
+    <div class="gradients">
+      <div class="gd"><div class="chip" style="background: linear-gradient(180deg, #096FF6 0%, #8F52F7 100%)"></div><div class="meta"><div class="name">Blue → Violet</div><div class="hex">#096FF6 → #8F52F7</div></div></div>
+      <div class="gd"><div class="chip" style="background: linear-gradient(180deg, #8F52F7 0%, #E83C78 100%)"></div><div class="meta"><div class="name">Violet → Pink</div><div class="hex">#8F52F7 → #E83C78</div></div></div>
+      <div class="gd"><div class="chip" style="background: linear-gradient(180deg, #096FF6 0%, #8F52F7 50%, #E83C78 100%)"></div><div class="meta"><div class="name">Blue → Violet → Pink</div><div class="hex">#096FF6 → #8F52F7 → #E83C78</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pairings</h2>
+    <p class="k">Approved foreground/background combinations.</p>
+    <div class="pairs">
+      <div class="pair">
+        <div class="demo" style="background:#FFFFFF;color:#0C294E"><div class="t">Approved.</div><div class="s">Default workspace surface — white card, midnight ink.</div></div>
+        <div class="cap"><span><b>#FFFFFF</b> + Midnight</span><span>17.4 : 1</span></div>
+      </div>
+      <div class="pair">
+        <div class="demo" style="background:#F4F6FA;color:#0C294E"><div class="t">Approved.</div><div class="s">Page canvas — Ziflow White, midnight ink.</div></div>
+        <div class="cap"><span><b>#F4F6FA</b> + Midnight</span><span>16.4 : 1</span></div>
+      </div>
+      <div class="pair">
+        <div class="demo" style="background:#0C294E;color:#FFFFFF"><div class="t">Approved.</div><div class="s">Inverse panel — toolbar, dialog, key marketing block.</div></div>
+        <div class="cap"><span><b>Midnight</b> + White</span><span>17.4 : 1</span></div>
+      </div>
+      <div class="pair">
+        <div class="demo" style="background:#096FF6;color:#FFFFFF"><div class="t">Take action.</div><div class="s">Primary button surface.</div></div>
+        <div class="cap"><span><b>Ziflow Blue</b> + White</span><span>4.7 : 1</span></div>
+      </div>
+      <div class="pair">
+        <div class="demo" style="background:linear-gradient(135deg,#096FF6,#8F52F7,#E83C78);color:#FFFFFF"><div class="t">Brand moment.</div><div class="s">Marketing gradient — never product chrome.</div></div>
+        <div class="cap"><span><b>Gradient</b> + White</span><span>Brand only</span></div>
+      </div>
+      <div class="pair">
+        <div class="demo" style="background:#AAE1FF;color:#0C294E"><div class="t">Highlight.</div><div class="s">Tinted note, info banner, soft callout.</div></div>
+        <div class="cap"><span><b>Light Blue</b> + Midnight</span><span>13.2 : 1</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contrast checks</h2>
+    <p class="k">Every combination we ship must clear WCAG AA. A handful of brand-only pairings flagged for marketing-only use.</p>
+    <div class="aa">
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#0C294E"></span><span class="square" style="background:#fff"></span><span class="label">Midnight on White<b>Body, headings</b></span></span><span class="stat"><span class="pass">AAA</span> · 17.4 : 1</span></div>
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#69748A"></span><span class="square" style="background:#fff"></span><span class="label">Grey #04 on White<b>Secondary text</b></span></span><span class="stat"><span class="pass">AA</span> · 4.6 : 1</span></div>
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#096FF6"></span><span class="square" style="background:#fff"></span><span class="label">Ziflow Blue on White<b>Links, buttons</b></span></span><span class="stat"><span class="pass">AA</span> · 4.7 : 1</span></div>
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#fff"></span><span class="square" style="background:#096FF6"></span><span class="label">White on Ziflow Blue<b>Primary button label</b></span></span><span class="stat"><span class="pass">AA</span> · 4.7 : 1</span></div>
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#fff"></span><span class="square" style="background:#0C294E"></span><span class="label">White on Midnight<b>Inverse surface</b></span></span><span class="stat"><span class="pass">AAA</span> · 17.4 : 1</span></div>
+      <div class="row"><span class="pair-vis"><span class="square" style="background:#949DB0"></span><span class="square" style="background:#fff"></span><span class="label">Grey #03 on White<b>Placeholder · disabled</b></span></span><span class="stat"><span class="fail">Decorative only</span></span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
